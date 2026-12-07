@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efece6">
+<title>学术研究前沿（2026年12月7日）</title>
+<style>
+:root{--ink:#161616;--sub:#5c5c5c;--line:#e6e2da;--accent:#5b4a8f;--paper:#fffdf9;}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:#efece6;color:var(--ink);
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
+font-size:17px;line-height:1.85;}
+main{max-width:720px;margin:0 auto;background:var(--paper);padding:28px 18px 44px;
+box-shadow:0 0 0 1px rgba(0,0,0,.04);}
+.mast{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:6px;}
+h1{font-size:23px;line-height:1.4;margin:0 0 8px;font-weight:700;letter-spacing:.5px;text-align:center;}
+.date{font-size:14px;color:var(--sub);text-align:center;letter-spacing:1px;}
+section{margin-top:26px;}
+h2{font-size:19px;line-height:1.5;font-weight:700;margin:0 0 14px;padding-left:11px;
+border-left:4px solid var(--accent);}
+article{margin:0 0 22px;}
+h3{font-size:17px;line-height:1.65;font-weight:700;margin:0 0 8px;}
+p{margin:0 0 12px;text-align:justify;text-justify:inter-ideograph;}
+p.src{font-size:15px;line-height:1.7;color:var(--sub);text-align:left;background:#f7f4ee;
+border-radius:6px;padding:9px 11px;margin:0 0 10px;}
+p.abs{font-size:17px;}
+.lab{font-weight:700;color:var(--ink);}
+a{color:#0b5aa6;text-decoration:none;word-break:break-all;}
+a:hover{text-decoration:underline;}
+.entry-no{color:var(--accent);}
+.timeline{margin-top:28px;padding:14px 16px;background:#f2f6fa;border-radius:8px;border-left:4px solid var(--accent);}
+.timeline .t{font-weight:700;margin-bottom:6px;}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
+@media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
+
+
+/* 右侧目录 */
+#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
+font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
+border-radius:0;cursor:pointer;}
+body.toc-open #tocbtn{opacity:0;pointer-events:none;}
+#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
+border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
+transition:transform .18s ease;font-size:14px;line-height:1.5;}
+body.toc-open #toc{transform:none;}
+#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
+#toc ol{list-style:none;margin:0;padding:0;}
+#toc li{margin:0;}
+#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
+#toc a:active,#toc a.on{color:var(--accent);}
+#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
+padding:6px 8px;cursor:pointer;font-family:inherit;}
+@media (min-width:1120px){
+ body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
+ main{margin:24px 0 0;flex:0 0 auto;}
+ #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
+  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
+ #toc .close{display:none;}
+ #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
+ #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
+ #toc a.on{color:var(--accent);font-weight:700;}
+ #tocbtn{display:none;}
+}
+p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
+p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
+p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><h1>学术研究前沿</h1><div class="date">2026年12月7日</div></header>
+<section>
+<h2>一、宏观经济</h2>
+<article><h3><span class="entry-no">1. </span>调价频率随通胀上升，高通胀期菲利普斯曲线斜率明显变陡</h3>
+<p class="src"><span class="lab">来源：</span>Andrés Blanco、Corina Boar、Callum Jones、Virgiliu Midrigan，《The Inflation Accelerator》，American Economic Review，2026 年 12 月（116 卷 12 期），页 4359—4398。 <a href="https://doi.org/10.1257/aer.20250446" rel="noopener">https://doi.org/10.1257/aer.20250446</a></p>
+<p class="abs"><span class="lab">摘要：</span>模型把每期调价企业的占比设为内生变量，并让它随通胀上升而提高，与观测到的调价频率变动一致。企业销售多种产品，每期只决定调整多少个价格、不决定调哪些价格，这一设定使模型可精确加总，并化简为卡尔沃定价模型的单方程扩展。由此产生“通胀加速器”：通胀推高调价比例，调价比例又反过来推高通胀，形成反馈回路，高通胀期菲利普斯曲线的斜率因此显著变大，需求压力向价格的传导强于低通胀期，以低通胀期的斜率外推高通胀期的通胀压力会低估价格反应。标准卡尔沃模型假设调价比例外生，无法生成这一反馈；该设定在保持解析可处理性的同时复现了调价频率随通胀上升的顺周期变动，因此对高通胀期的政策评估应使用随通胀变化的斜率，而非照搬低通胀期的估计。</p></article>
+<article><h3><span class="entry-no">2. </span>必需部门受冲击时，货币政策的合意反应是相对宽松</h3>
+<p class="src"><span class="lab">来源：</span>Alan Olivi、Vincent Sterk、Dajana Xhani，《Optimal Monetary Policy during a Cost of Living Crisis》，American Economic Review，2026 年 12 月（116 卷 12 期），页 4738—4768。 <a href="https://doi.org/10.1257/aer.20240338" rel="noopener">https://doi.org/10.1257/aer.20240338</a></p>
+<p class="abs"><span class="lab">摘要：</span>模型为多部门新凯恩斯框架，引入一般化的非位似偏好与家庭间不平等，各家庭消费篮子的构成因此系统性不同。产出缺口由“边际消费者价格指数”而非普通 CPI 决定；新凯恩斯菲利普斯曲线中出现一个新楔子，刻画各部门价格变动向总体通胀与缺口的差异传导。解析结果与定量模拟显示，必需部门受到负向冲击后菲利普斯曲线上移，CPI 通胀上升而产出缺口下降；此时最优政策反应相对宽松，而非按普通 CPI 涨幅同等收紧。模型同时纳入家庭异质性与部门结构，解析结果表明按总体 CPI 制定政策会系统性偏离合意路径，定量模拟给出的最优反应比按普通通胀调整更宽松，差异来自必需部门价格对边际家庭的权重。</p></article>
+<article><h3><span class="entry-no">3. </span>取消全部特惠贸易安排的总量影响温和，墨西哥从 NAFTA 所得福利在动态模型中可由正转负</h3>
+<p class="src"><span class="lab">来源：</span>Anik Burman、Peter H. Egger、Rebecca Freeman、Oliver Krebs，《Shock transmission, global supply chains, and development: Assessing responses to trade shocks》，Journal of International Economics，2026 年 12 月。 <a href="https://doi.org/10.1016/j.jinteco.2026.104355" rel="noopener">https://doi.org/10.1016/j.jinteco.2026.104355</a></p>
+<p class="abs"><span class="lab">摘要：</span>方法把投入产出分析下的精确销售增长分解与动态量化一般均衡贸易模型结合，用滞后的生产率动态把分阶段政策处理映射为反事实结果。分别取消 NAFTA/USMCA 以及全球取消所有特惠安排，得到三点：动态因素作用关键，足以使墨西哥从 NAFTA 获得的福利效应符号反转；除最高收入经济体外，特惠安排都产生强的基准乘数效应，销售变化中最终需求拉动的部分大于全球供应链重塑的部分；全球取消全部特惠对总销售与福利的负面影响温和，但存在赢家，主要是高收入国家，受益来自贸易转移效应的消除。作者强调该分解可把销售增长按最终需求与供应链两类来源逐层拆开，因而能区分总量效应与结构效应，并识别哪些国家在取消特惠后反而受益。</p></article>
+<article><h3><span class="entry-no">4. </span>马拉维现金转移的研究区收入乘数约 1.4，闲置产能吸收支出、对外开放度压低乘数</h3>
+<p class="src"><span class="lab">来源：</span>Minki Kim、Mitchell VanVuren，《Slackness, openness, and the anatomy of cash transfer multipliers》，Journal of Monetary Economics，2026 年 12 月。 <a href="https://doi.org/10.1016/j.jmoneco.2026.104027" rel="noopener">https://doi.org/10.1016/j.jmoneco.2026.104027</a></p>
+<p class="abs"><span class="lab">摘要：</span>模型解释低收入环境下大规模现金转移为何能产生较高乘数而平均价格几乎不动，机制有二：本地生产的闲置产能，以及与本村以外地区的贸易开放度，两者交互决定乘数大小。用马拉维一项进行中的现金转移实验基线数据估计，所得经济处于“闲置产能平台”上——闲置能力吸收转移支出而不推高价格，开放度则使乘数下降。偏好的设定给出的研究区收入乘数约为 1.4。模型进一步显示，若本地缺乏闲置产能或开放度过高，同等规模的转移会更多转化为价格上涨或对外漏出，乘数随之下降；研究区处于闲置产能平台上，因而价格反应温和。这一乘数可用于解释同类现金转移项目在低收入国家的效果差异：本地闲置产能与开放度不同，乘数随之不同。</p></article>
+</section>
+<section>
+<h2>二、人工智能</h2>
+<article><h3><span class="entry-no">5. </span>多模型闭环生成出现语义坍缩，13 类干预均未恢复多样性</h3>
+<p class="src"><span class="lab">来源：</span>Weiyi Kong、Shiyang Lai、Jinghua Piao、James E. Evans 等，《Multi-large language model systems exhibit robust semantic collapse》，Nature Machine Intelligence，2026 年 12 月 1 日在线首发。 <a href="https://doi.org/10.1038/s42256-026-01345-2" rel="noopener">https://doi.org/10.1038/s42256-026-01345-2</a></p>
+<p class="abs"><span class="lab">摘要：</span>多个大语言模型相互交互的系统正被用于自主内容生成，实验显示这类系统会出现语义坍缩：在不重训、不更新权重的情况下，语义表征系统性趋同，尽管表面措辞仍有差异。该模式在不同模型家族、200 至 1000 轮交互中稳定出现；测试的 13 类干预——涵盖解码参数、提示设计、智能体组合、激活工程与强化学习——都未能可靠恢复语义多样性。机制分析显示，坍缩不能仅归因于所考察的对齐或从众偏差，而与自回归生成的内在属性一致。结论指向多模型系统在闭环设定中维持开放式探索的能力存在持续约束。实验材料显示坍缩后模型输出的语义相似度上升、词汇多样性下降，作者据此把闭环多智能体生成视为对开放式探索的长期约束，并指出这会影响依赖多模型互评的自动科研流程。</p></article>
+<article><h3><span class="entry-no">6. </span>多模态大模型自发形成类人情绪几何：1200 万次三元判断、34 类情绪与人类评分强相关</h3>
+<p class="src"><span class="lab">来源：</span>Changde Du、Yizhuo Lu、Z. Huang、Yifan Sun 等，《Multimodal large language models converge towards the human-like geometry of abstract emotion》，Nature Machine Intelligence，2026 年 12 月 4 日在线首发。 <a href="https://doi.org/10.1038/s42256-026-01338-1" rel="noopener">https://doi.org/10.1038/s42256-026-01338-1</a></p>
+<p class="abs"><span class="lab">摘要：</span>以“机器行为学”的无监督范式考察大模型与多模态大模型的情绪表征：对 2,180 段情绪诱发视频累计 1,200 万余次三元组“异类判断”，据此导出 30 维嵌入。结果显示一种混合几何——类别簇与连续维度并存，并在 34 类情绪、14 个情感维度上与人类评分呈选择性相关，在经验层面调和了情绪科学中长期存在的“类别 versus 维度”之争。作者进一步用生成式编辑框架证明，操纵特定情感成分可定向改变生成的视频内容，说明该表征可被操作使用。嵌入完全由视频三元判断导出，未使用人类标注训练；作者指出这为机器情绪表征提供了可操作入口，也为用生成模型检验情感理论提供了工具。</p></article>
+<article><h3><span class="entry-no">7. </span>把评估任务交给机器人即转移权威，维基百科社区随后重新分配这一权威</h3>
+<p class="src"><span class="lab">来源：</span>Nadine Ostern、Likoebe M. Maruping、Marek Kowalkiewicz、Jörg Weking，《When Bots Evaluate Humans: Delegation to Bots and the Reshaping of Authority》，MIS Quarterly，2026 年 12 月（50 卷 4 期），页 1347—1370。 <a href="https://doi.org/10.25300/misq/2026/18708" rel="noopener">https://doi.org/10.25300/misq/2026/18708</a></p>
+<p class="abs"><span class="lab">摘要：</span>把评估类任务委托给监督型机器人，随之转移的不只是效率，还有权威。研究以维基百科为场景，追踪一个被赋予自主回退恶意编辑权限的反破坏机器人：社区成员与开发者通过一系列“权威协商设计动作”，对该机器人新获得的权威进行争夺与再分配。过程是递归的——破坏判定中的权威在多方之间重新分配，约束影响力的结构被制度化，机器人自身行为的变化又引发新一轮争议。研究据此提出“表演性权威”视角，说明算法监督下的权威并非一次授予即固定。研究者把权威视为在人与算法之间持续协商的表演性产物，而非单向授予的固定属性；这一视角对理解平台内算法治理的合法性来源有直接含义。</p></article>
+<article><h3><span class="entry-no">8. </span>共情聊天机器人引发顾客逆反，服务评价低于人类共情的同等表达</h3>
+<p class="src"><span class="lab">来源：</span>Elizabeth Han、Dezhi Yin、Han Zhang，《Bots With Empathy: Reactance Against Emotion-Aware AI Agents In Customer Service》，MIS Quarterly，2026 年 12 月（50 卷 4 期），页 1429—1456。 <a href="https://doi.org/10.25300/misq/2026/18683" rel="noopener">https://doi.org/10.25300/misq/2026/18683</a></p>
+<p class="abs"><span class="lab">摘要：</span>服务失败后表达共情是常见补救策略，但由聊天机器人表达共情的效果并不清楚。研究扩展心理逆反理论，提出共情型聊天机器人会因其人工智能属性触发顾客逆反，进而压低对机器人能力与善意的评价，最终降低服务评价。三项实验支持“逆反—能力”路径，对“善意”路径的证据不一致。结论指向部署情感识别能力的客服系统需区分人类共情与机器共情的适用边界，并提示开发者与企业在情绪感知型智能体上谨慎设计。实验分别操纵共情表达者的身份与失败类型，结果显示逆反中介了机器共情对服务评价的负向影响，而善意感知并未同向改善，二者出现分离。</p></article>
+<article><h3><span class="entry-no">9. </span>AI 自适应产品的"黄金区间"：改进潜力中等时简化审批反而提高用户福利</h3>
+<p class="src"><span class="lab">来源：</span>Jiayi Lai、Liang Xu、Xin Fang、Tinglong Dai，《Regulating Adaptive New Products: Can Less Oversight Lead to Better Development Practices?》，Management Science，2026 年 12 月 1 日在线首发。 <a href="https://doi.org/10.1287/mnsc.2024.08402" rel="noopener">https://doi.org/10.1287/mnsc.2024.08402</a></p>
+<p class="abs"><span class="lab">摘要：</span>人工智能使产品在上市后持续改进，而其性能即便在使用中也难以被用户和监管者核实，由此产生审批难题：更新须重新审查会抑制改进，放松监管又可能招致误报与不合规。模型以美国食品药品监督管理局对 AI 医疗器械的“预设变更控制计划”为背景，构建两阶段博弈，比较上市后更新须重新审清的常规路径与预设更新免于额外审查的简化路径。结果显示存在反直觉的“黄金区间”：改进潜力中等，或潜力高而监管识别能力中等时，简化路径带来的用户福利更高；机制是动态的——允许预设更新免审会改变企业后续的开发与报告行为。模型同时刻画企业的改进努力与误报激励，最优监管强度随产品改进潜力与监管识别能力变化，因而统一收紧或统一放松都不是最优。</p></article>
+</section>
+<section>
+<h2>三、收入分配</h2>
+<article><h3><span class="entry-no">10. </span>全球临床试验参与不平等：88.9% 的差异来自国家层面而非疾病负担</h3>
+<p class="src"><span class="lab">来源：</span>Wen Lou、Adrián A. Díaz-Faes、Jiangen He、Zhihao Liu 等，《Global inequalities in clinical trial participation》，Nature，2026 年 12 月 2 日在线首发。 <a href="https://doi.org/10.1038/s41586-026-11334-5" rel="noopener">https://doi.org/10.1038/s41586-026-11334-5</a></p>
+<p class="abs"><span class="lab">摘要：</span>分析覆盖 2000—2024 年 78,117 项随机对照试验、16 个主要疾病类别，把 1.856 亿名受试者与各国疾病负担相连接。结果显示参与不平等主要由国家层面因素解释，占参与差异的 88.9%，疾病与时点效应贡献很小；即便剔除整个疾病类别——包括传统上投入不足的类别——对总体不平等的影响也有限。参与在地理上高度集中，少数全球北方国家在几乎所有疾病上都纳入了不成比例的受试者，这一格局在数十年针对疾病的专项投入之后依然延续，说明资金投向疾病并未改变入组能力的国别分布。作者指出改善参与分布需要针对国家层面入组能力的政策工具，仅按疾病负担增加投入难以改变国别集中格局，这一点在剔除疾病类别后仍然成立。</p></article>
+</section>
+<section>
+<h2>四、社会保障</h2>
+<article><h3><span class="entry-no">11. </span>西班牙 16 周全薪育儿假：工时性别差距小幅收窄，父亲就业黏性与母亲就业概率同时下降</h3>
+<p class="src"><span class="lab">来源：</span>Lucía Gorjón、Imanol Lizarraga，《Employment effects of Spain’s equalization of leave policies for mothers and fathers》，Journal of European Social Policy，2026 年 12 月 1 日在线首发。 <a href="https://doi.org/10.1177/09589287261512995" rel="noopener">https://doi.org/10.1177/09589287261512995</a></p>
+<p class="abs"><span class="lab">摘要：</span>西班牙自 2021 年 1 月 1 日起实施父母双方同等、个人不可转让且全薪的 16 周育儿假。研究用社会保障记录与断点回归评估其对劳动力市场性别差距的短期影响：法定平等并未自动消解既有失衡——改革小幅收窄工时性别差距，但父亲就业黏性下降、母亲就业概率下降，之后的带薪照护休假仍高度性别化。效应按劳动力市场位置分化：收益集中在父亲友好型部门，即公共部门与服务业；调整成本集中在小型、私营与非服务业企业。研究样本覆盖改革前后数年并按行业与企业规模分层，作者据此认为同等法定权利在不同劳动力市场位置上的成本收益并不对称，政策效果取决于配套的照护与用工安排。</p></article>
+</section>
+<section>
+<h2>五、人口就业</h2>
+<article><h3><span class="entry-no">12. </span>日本地方人口减少与老龄化空间分化扩大，补贴可降区域不平等但压低总量效率</h3>
+<p class="src"><span class="lab">来源：</span>Elisa Giannone、Yuhei Miyauchi、Nuno Paixão、Xinle Pang，《Living in a ghost town: The geography of depopulation and aging》，Journal of Monetary Economics，2026 年 12 月。 <a href="https://doi.org/10.1016/j.jmoneco.2026.104031" rel="noopener">https://doi.org/10.1016/j.jmoneco.2026.104031</a></p>
+<p class="abs"><span class="lab">摘要：</span>用日本数十年间的空间细分数据显示，农村地区人口减少与老龄化远快于城市，驱动因素是低生育率与年轻队列持续外迁；这些地区同时出现本地便利设施退化与人均公共服务成本上升。作者建立并校准动态生命周期空间一般均衡模型，预测未来数百年人口减少、老龄化与经济活动的地区差距继续扩大。对衰退地区的补贴可降低区域不平等，代价是总量效率下降与公共服务支出上升。模型把迁移、资本投资与地方公共服务成本纳入同一框架，补贴对区域不平等与总量效率的取舍因而可以量化，作者据此给出不同补贴强度下的长期路径。作者据此讨论了人口流出地区地方财政的可持续性，以及公共服务成本上升对留守人口负担的影响。</p></article>
+<article><h3><span class="entry-no">13. </span>欧洲 24 国劳动力供给分为两类集群，与福利体制类型只部分吻合</h3>
+<p class="src"><span class="lab">来源：</span>Jacob Alabab-Moser、Adrià Albareda、Pieter Tuytens、Menno Fenger，《Labour supply patterns across Europe: Towards a new typology with longitudinal evidence》，Journal of European Social Policy，2026 年 12 月 2 日在线首发。 <a href="https://doi.org/10.1177/09589287261512989" rel="noopener">https://doi.org/10.1177/09589287261512989</a></p>
+<p class="abs"><span class="lab">摘要：</span>面对劳动力短缺，宏观条件相近的欧洲国家采取了不同应对。研究构建劳动力供给类型学，把供给模式分为三条维度：扩大劳动力规模、提高生产率、引入移民，并用 2009—2023 年 24 个欧洲国家的数据进行层级聚类检验。结果确认两个明显集群：北欧与西欧一类，中欧与东欧一类。该分群只部分吻合主流的福利体制类型学与资本主义多样性分类，说明背后是不同的制度机制与变化的宏观环境在起作用。作者认为供给策略差异更多来自制度安排与变化的宏观环境，而非单一的福利体制标签，因此按福利体制分类制定劳动力供给政策会遗漏关键差异。</p></article>
+</section>
+<section>
+<h2>六、医疗健康</h2>
+<article><h3><span class="entry-no">14. </span>远程医疗在数字接入差距很小时仍可能扩大高收入与低收入患者的健康差距</h3>
+<p class="src"><span class="lab">来源：</span>Nur Sunar、Bradley R. Staats，《Telemedicine for Inclusive Care: Remedy for Socioeconomic Health Disparities?》，Management Science，2026 年 12 月 2 日在线首发。 <a href="https://doi.org/10.1287/mnsc.2023.04262" rel="noopener">https://doi.org/10.1287/mnsc.2023.04262</a></p>
+<p class="abs"><span class="lab">摘要：</span>美国疫情期间放宽的远程医疗监管多为临时安排，部分已到期或即将到期，政策制定者需决定是否将其保留为长期服务渠道。通常认为远程医疗通过消除交通障碍改善可及性、缩小健康差距，且这种作用在数字接入差距小时更明显。研究显示，即便不存在数字接入差异，对某些人口结构而言，引入远程医疗也可能扩大高收入与低收入患者之间的健康差距；存在数字接入差异时，这一非预期后果在更大的参数集合内成立。作者给出在不同人口结构与数字接入条件下引入远程医疗的福利判据，并指出可及性提升未必自动转化为健康结果改善。研究以美国远程医疗监管放宽为背景，其结论对是否保留远程医疗支付政策、以及在何类人群上优先推广有直接含义。</p></article>
+<article><h3><span class="entry-no">15. </span>英国心理治疗准市场：650 名从业者调查显示指标化治理压缩临床裁量</h3>
+<p class="src"><span class="lab">来源：</span>Elizabeth Cotton、Knut Laaser、Jo Ingold，《Therapy by numbers: quasi-markets, ideal workers and ideal clients in the talking therapies》，Journal of Social Policy，2026 年 12 月 1 日在线首发。 <a href="https://doi.org/10.1017/s004727942610186x" rel="noopener">https://doi.org/10.1017/s004727942610186x</a></p>
+<p class="abs"><span class="lab">摘要：</span>英国国民保健署心理治疗项目（NHS Talking Therapies）是全球规模最大的公费心理治疗服务，以准市场方式运行，目标是减少与心理健康相关的经济不活跃。研究基于 650 名从业者的回答，结合“理想工作者”规范与准市场理论，指出三点：项目塑造了理想角色——治疗师须是高产、对指标负责、遵守手册的执行者，来访者须是“可康复、自我管理、可处理”的对象；这些规范通过康复目标、标准化指标与治疗标准化落地，压缩了临床裁量空间；实践中形成协商性服从，包括选择性投入来访者、数据清洗与策略性选择结案时点。</p></article>
+</section>
+<section>
+<h2>七、气候变化与公共卫生</h2>
+<article><h3><span class="entry-no">16. </span>碳税接受度实验：政策解释与规范信息组合使强烈反对显著下降并持续数月</h3>
+<p class="src"><span class="lab">来源：</span>Ximeng Fang、Stefania Innocenti，《The economics and psychology of carbon tax acceptance: Evidence from a randomized survey experiment》，Journal of Environmental Economics and Management，2026 年 12 月。 <a href="https://doi.org/10.1016/j.jeem.2026.103454" rel="noopener">https://doi.org/10.1016/j.jeem.2026.103454</a></p>
+<p class="abs"><span class="lab">摘要：</span>在美国开展的预注册调查实验考察经济理由与社会心理因素如何共同塑造对“碳税+统一返还”的接受度。事实性政策解释与基于社会规范的视频信息各自提高短期接受度，但未转化为更高的平均环境捐赠；随时间推移，对正面支持的效果变为非叠加。两者组合则使对碳税的强烈反对显著下降，效果持续数月，并集中于共和党与独立选民。研究还发现，规范类信息会因果性地降低人们随后对政策解释的政治偏见感知。实验在数月内重复测量接受度，短期说服效应会衰减而组合干预的抑制作用更持久，作者据此认为沟通策略需针对具体反对群体设计。两项干预分别针对经济理由与社会规范，组合方式比单一信息更能削弱强烈反对。</p></article>
+<article><h3><span class="entry-no">17. </span>土壤湿度快速反转增多：高排放情景下 2070—2099 年"旱转涝"增 50%、"涝转旱"增 30%</h3>
+<p class="src"><span class="lab">来源：</span>Yuheng Yang、Ruiying Zhao 等，《Rapid soil moisture swings emerge as a constraint on terrestrial ecosystem productivity》，Nature Climate Change，2026 年 12 月 4 日在线首发。 <a href="https://doi.org/10.1038/s41558-026-02819-2" rel="noopener">https://doi.org/10.1038/s41558-026-02819-2</a></p>
+<p class="abs"><span class="lab">摘要：</span>研究以演变中的气候基线为参照识别土壤湿度的快速反转，并用多套日尺度土壤湿度数据评估其对全球总初级生产力的影响。1950—2100 年快速反转增多，全球季风区尤为明显；高排放情景下，2070—2099 年“旱转涝”与“涝转旱”的发生频率分别增加约 50% 与 30%。2001—2021 年快速反转造成的全球总初级生产力损失年均约 240 太克碳，森林与农田降幅最大；复合效应约占这类损失的 15%。结论把快速干湿反转列为生态系统生产力的新约束，并指向对复合水文气候灾害的适应需求。作者指出快速反转对生产力的影响在森林与农田最集中，季风区是未来风险上升最快的区域，复合效应使损失进一步放大。</p></article>
+<article><h3><span class="entry-no">18. </span>碳税与容量补贴组合可在维持低停电风险的同时显著减排</h3>
+<p class="src"><span class="lab">来源：</span>Jonathan Elliott，《Investment, Emissions, and Reliability in Electricity Markets》，American Economic Review，2026 年 12 月（116 卷 12 期），页 4699—4737。 <a href="https://doi.org/10.1257/aer.20240168" rel="noopener">https://doi.org/10.1257/aer.20240168</a></p>
+<p class="abs"><span class="lab">摘要：</span>风电与光伏零排放但间歇，若可再生能源进入导致更可靠的机组退役，就会抬升停电风险。研究构建不同能源发电机投资的结构动态寡头模型，用西澳大利亚数据估计，发现碳税与容量补贴相组合可大幅降低排放，同时阻止可靠机组退役，从而把停电风险维持在低位；对可再生能源补贴与储能的单独作用也作了比较，说明仅靠补贴可再生能源或储能并不能同时实现减排与可靠性目标。模型同时考虑投资决策的动态性与寡头市场结构，使减排与可靠性可在同一框架内权衡，结果显示政策组合的减排幅度与可靠性改善可以兼得。作者用反事实模拟比较碳税、容量补贴、可再生能源补贴与储能的不同组合，给出减排与可靠性的联合效果。</p></article>
+</section>
+<section>
+<h2>八、教育</h2>
+<article><h3><span class="entry-no">19. </span>虚拟现实学习效果二阶元分析：认知 0.49、情感 0.64、动作技能 0.59</h3>
+<p class="src"><span class="lab">来源：</span>Yuen-Kuang Cliff Liao，《The Impact of Virtual Reality on Learners’ Cognitive, Affective, and Psychomotor Learning Outcomes: A Second-Order Meta-Analysis of 20 Years of Research》，Review of Educational Research，2026 年 12 月 3 日在线首发。 <a href="https://doi.org/10.3102/00346543261503593" rel="noopener">https://doi.org/10.3102/00346543261503593</a></p>
+<p class="abs"><span class="lab">摘要：</span>对 20 年研究做二阶元分析：679 项元分析中 36 项符合纳入标准，其中 28 项针对认知学习结果、15 项针对情感结果、13 项针对动作技能结果，20 项同时提供两类或三类结果。随机效应模型给出的平均效应量为：认知 0.49、情感 0.64、动作技能 0.59，三个维度上基于虚拟现实的学习都优于非虚拟现实学习，认知效应接近“强”的水平，情感与动作技能维度的优势更大。研究还检验了影响效应大小的调节因素。纳入的元分析来自过去 20 年的实证研究，作者据随机效应模型给出三个学习维度的效应量基准，并讨论了调节因素对效应大小的影响。</p></article>
+</section>
+<footer>本期共 19 条 · 2026年12月7日</footer>
+<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
+</main>
+<!--toc:start-->
+<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
+<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
+<script>
+(function(){
+ var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
+ var heads=[].slice.call(document.querySelectorAll('main section > h2'));
+ var links=[];
+ heads.forEach(function(h,i){
+   var id='s'+(i+1);
+   var sec=h.parentNode; sec.id=sec.id||id;
+   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
+   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
+   links.push({a:a,sec:sec});
+ });
+ function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
+ nav.querySelector('.close').addEventListener('click',close);
+ list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ nav.addEventListener('click',function(e){e.stopPropagation();});
+ if('IntersectionObserver' in window && links.length){
+   var io=new IntersectionObserver(function(es){
+     es.forEach(function(en){
+       if(!en.isIntersecting)return;
+       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
+     });
+   },{rootMargin:'-15% 0px -70% 0px'});
+   links.forEach(function(l){io.observe(l.sec);});
+ }
+})();
+</script>
+<!--toc:end-->
+
+</body>
+</html>
