@@ -1,5 +1,13 @@
 [
  {
+  "series": "brief",
+  "name": "要闻观点摘编",
+  "file": "news-brief-20261208.html",
+  "iso": "2026-12-08",
+  "date": "2026年12月8日｜统计窗口：12月7日08:00—12月8日08:00（北京时间）",
+  "footer": "全球重要经济政策观点与要闻简报 · 2026年12月8日"
+ },
+ {
   "series": "research",
   "name": "智库与国际组织研究动态",
   "file": "research-dynamics-20261207.html",
