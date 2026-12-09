@@ -20,38 +20,6 @@ footer{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-si
 p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
 p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
 p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
-
-/* 右侧目录 */
-#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
-font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
-border-radius:0;cursor:pointer;}
-body.toc-open #tocbtn{opacity:0;pointer-events:none;}
-#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
-border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
-transition:transform .18s ease;font-size:14px;line-height:1.5;}
-body.toc-open #toc{transform:none;}
-#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
-#toc ol{list-style:none;margin:0;padding:0;}
-#toc li{margin:0;}
-#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
-#toc a:active,#toc a.on{color:var(--accent);}
-#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
-padding:6px 8px;cursor:pointer;font-family:inherit;}
-@media (min-width:1120px){
- body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
- main{margin:24px 0 0;flex:0 0 auto;}
- #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
-  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
- #toc .close{display:none;}
- #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
- #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
- #toc a.on{color:var(--accent);font-weight:700;}
- #tocbtn{display:none;}
-}
-p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
-p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
-p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style></head><body><main><header class="mast"><h1>全球重要经济政策观点与要闻简报</h1><div class="date">2026年12月9日｜统计窗口：12月8日08:00—12月9日08:00 北京时间</div></header><div class="timeline"><strong>今日主线</strong><br>伊朗封锁与霍尔木兹海峡航运风险推高能源成本，美联储决议前夕美股在AI融资疑虑中震荡，AI芯片走私、加密安全与数据中心监管把技术竞争推向出口管制与网络安全的前线；与此同时，中国贸易顺差与美国贸易逆差的扩大凸显中美贸易失衡。</div><section><h2>一、观点</h2>
 <article><h3><span class="no">1.</span> 海湾盟友对特朗普和民主党同样不满</h3><p class="src"><strong>来源：</strong>The Economist《经济学人》，2026-12-09 05:39。<a href="https://www.economist.com/international/2026/12/08/gulf-allies-are-angry-with-donald-trump-and-democrats-alike" target="_blank" rel="noopener">原文链接</a></p><p class="abs">海湾盟友对美国既愤怒又担忧被抛弃：他们不满华盛顿的政策走向，同时害怕美国收缩在该地区的存在。这一矛盾心态使海湾国家在安全依赖与战略自主之间更难取舍，也让美国的中东政策面临盟友信任与地区稳定的双重压力。</p></article>
 <article><h3><span class="no">2.</span> 比特币真的死了吗？</h3><p class="src"><strong>来源：</strong>The Economist《经济学人》，2026-12-09 03:02。<a href="https://www.economist.com/finance-and-economics/2026/12/08/is-bitcoin-dead-for-real-this-time" target="_blank" rel="noopener">原文链接</a></p><p class="abs">密码学技术突破正在冲击比特币底层安全假设，尤其是数字签名和钱包保护机制可能面临的风险。若相关技术从理论威胁转化为可行攻击，协议升级、存量资产迁移和网络协调将成为加密资产体系必须处理的问题。</p></article>
@@ -104,41 +72,6 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <br>
 <strong>《经济学人》：</strong>Latest RSS窗口内候选15篇，全部已核实首发时间；并集观点8篇：本地6篇加社论TikTok和解款、专题通讯自主武器。排除7篇：播客3篇列为配套资料、不计篇数，通讯2篇，文化1篇，《Westminster is falling down》1篇，经济政策关联弱。<br>
 <strong>FT：</strong>本地直接拉取Opinion、Markets、Economy、Technology、Work and Careers、Editorial等栏目RSS，去重后窗口内候选43篇；加上已发布版独有的3篇，合计候选46篇。合并后纳入24篇FT文章，观点13篇、要闻10篇，另1篇FT美股报道在美联储前夕要闻中合并引用，其余22篇因主题关联弱、市场短评无实质增量或与上一期重复而排除；要闻经重要性精选后最终保留甲骨文债券、马克龙核电复兴2篇。纺织业、航空燃油、商品贸易商3篇已从当前栏目RSS滚出，时间以已发布版标注为准。FT多篇文章RSS发布时间集中在05:00 UTC，对应北京时间13:00，为原刊RSS批量发布时间，按RSS pubDate计入窗口。<br>
-<strong>其他来源：</strong>Foreign Affairs、Project Syndicate、Foreign Policy、Bruegel、VoxEU、PIIE 的智库与政策分析内容不在本简报收录范围，已移至智库与国际组织研究动态栏目；本期观点仅收《经济学人》与《金融时报》。WSJ、Bloomberg、Reuters、MIT Technology Review默认要闻，无要闻移入观点。<br>
+<strong>其他来源：</strong>Foreign Affairs、Project Syndicate、Foreign Policy、Bruegel、VoxEU、PIIE 的智库与政策分析内容不在本简报收录范围，已移至智库与国际组织研究动态栏目；本期观点以《经济学人》与《金融时报》为主，第15条另合并一篇《华尔街日报》同事件报道。WSJ、Bloomberg、Reuters、MIT Technology Review默认要闻，无要闻移入观点。<br>
 <strong>剩余缺口：</strong>《经济学人》与FT文章页经直接拉取返回403，摘要依据RSS标题、副标题与公开摘要整理；Reuters公共RSS不可用，要闻主要依赖原始文章页与WSJ、Bloomberg、FT的RSS，未全量检索；RSS历史归档、栏目目录与作者页未全量检查，检索不完整之处已如实披露，不得据此认定为0篇。<br>
-<strong>配套资料：</strong>《经济学人》中国专题播客《China’s safety-net furore》，2026-12-09 00:11，列为配套音频，不计入观点篇数。跨期去重对照2026年12月8日已发布简报，未重复美联储加息调查、中国政治局2027年政策信号、美国23小时交易、巴西财政方案等内容。</details><footer>全球重要经济政策观点与要闻简报 · 2026年12月9日</footer><!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
-</main><!--toc:start-->
-<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
-<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
-<script>
-(function(){
- var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
- var heads=[].slice.call(document.querySelectorAll('main section > h2'));
- var links=[];
- heads.forEach(function(h,i){
-   var id='s'+(i+1);
-   var sec=h.parentNode; sec.id=sec.id||id;
-   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
-   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
-   links.push({a:a,sec:sec});
- });
- function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
- btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
- nav.querySelector('.close').addEventListener('click',close);
- list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- nav.addEventListener('click',function(e){e.stopPropagation();});
- if('IntersectionObserver' in window && links.length){
-   var io=new IntersectionObserver(function(es){
-     es.forEach(function(en){
-       if(!en.isIntersecting)return;
-       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
-     });
-   },{rootMargin:'-15% 0px -70% 0px'});
-   links.forEach(function(l){io.observe(l.sec);});
- }
-})();
-</script>
-<!--toc:end-->
-
-</body></html>
+<strong>配套资料：</strong>《经济学人》中国专题播客《China’s safety-net furore》，2026-12-09 00:11，列为配套音频，不计入观点篇数。跨期去重对照2026年12月8日已发布简报，未重复美联储加息调查、中国政治局2027年政策信号、美国23小时交易、巴西财政方案等内容。</details><footer>全球重要经济政策观点与要闻简报 · 2026年12月9日</footer></main></body></html>
