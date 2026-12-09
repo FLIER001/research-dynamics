@@ -28,13 +28,35 @@ def extract(path):
     return iso, ds, foot
 
 
+def strip_tags(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).strip()
+
+
+def extract_articles(path):
+    s = open(path, encoding="utf-8").read()
+    s = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
+    out = []
+    for i, a in enumerate(re.findall(r"<article>([\s\S]*?)</article>", s), 1):
+        t = re.search(r"<h3[^>]*>([\s\S]*?)</h3>", a)
+        title = strip_tags(t.group(1)) if t else ""
+        title = re.sub(r"^\s*\d+[.．、]\s*", "", title)
+        src = re.search(r'<p class="src">([\s\S]*?)</p>', a)
+        src = strip_tags(src.group(1)) if src else ""
+        src = re.sub(r"\s*https?://\S+$", "", src)
+        abs_ = re.search(r'<p class="abs">([\s\S]*?)</p>', a)
+        ab = strip_tags(abs_.group(1)) if abs_ else strip_tags(a)
+        out.append(dict(id=i, t=title, s=src, a=ab))
+    return out
+
+
 def collect():
     out = []
     for key, name, prefix in SERIES:
         for f in sorted(glob.glob(os.path.join(BASE, f"{prefix}-*.html"))):
             iso, ds, foot = extract(f)
             if iso:
-                out.append(dict(series=key, name=name, file=os.path.basename(f), iso=iso, date=ds, footer=foot))
+                out.append(dict(series=key, name=name, file=os.path.basename(f), iso=iso, date=ds, footer=foot,
+                                arts=extract_articles(f)))
     out.sort(key=lambda x: (x["iso"], x["series"]), reverse=True)
     return out
 
@@ -73,6 +95,19 @@ def cal_html(own, y, m):
     return f'<div class="cal">{"".join(cells)}</div>'
 
 
+SEARCH_BOX = """<div class="search" id="search">
+<input id="q" type="search" placeholder="搜索标题、来源或摘要…" autocomplete="off">
+<div class="tabs" id="tabs">
+<button class="tab on" data-c="">全部</button>
+<button class="tab" data-c="brief">要闻</button>
+<button class="tab" data-c="research">智库</button>
+<button class="tab" data-c="policy">政策</button>
+<button class="tab" data-c="academic">学术</button>
+</div>
+<div class="hits" id="hits"></div>
+</div>"""
+
+
 def page(title, body, series=None):
     attr = f' data-series="{series}"' if series else ""
     return f"""<!DOCTYPE html>
@@ -88,7 +123,7 @@ def page(title, body, series=None):
 
 
 def build_home(items):
-    parts = ["<h1>研究动态</h1>"]
+    parts = ["<h1>研究动态</h1>", SEARCH_BOX]
     for key, name, _ in SERIES:
         own = [x for x in items if x["series"] == key]
         ms = months_of(own)
@@ -104,6 +139,33 @@ def build_home(items):
         else:
             parts.append(f'<div class="grp" data-series="{key}"><div class="head">\n<h2>{name}{TAG.get(key, "")}</h2>\n</div></div>')
     parts.append("""<script>
+(function(){
+var DATA=null, col='';
+function load(cb){ if(DATA){cb();return;} var x=new XMLHttpRequest(); x.open('GET','search-index.json'); x.onload=function(){ try{DATA=JSON.parse(x.responseText);}catch(e){DATA=[];} cb(); }; x.onerror=function(){DATA=[];cb();}; x.send(); }
+function esc(s){return s.replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+function run(){
+  var q=document.getElementById('q').value.trim().toLowerCase(), out=document.getElementById('hits');
+  if(!q){ out.innerHTML=''; out.style.display='none'; return; }
+  load(function(){
+    var words=q.split(/\s+/), res=[];
+    for(var i=0;i<DATA.length;i++){ var it=DATA[i];
+      if(col && it.c!==col) continue;
+      var hay=(it.t+' '+it.s+' '+it.a).toLowerCase(), ok=true;
+      for(var j=0;j<words.length;j++){ if(hay.indexOf(words[j])<0){ok=false;break;} }
+      if(ok) res.push(it);
+    }
+    var h='';
+    for(var k=0;k<res.length && k<50;k++){ var r=res[k];
+      h+='<div class="hit" data-c="'+r.c+'"><div class="meta">'+esc(r.n)+' · '+esc(r.d)+'</div><a href="'+r.f+'">'+esc(r.t)+'</a><div class="snip">'+esc(r.a.slice(0,90))+'…</div></div>';
+    }
+    out.innerHTML = h ? '<div class="cnt">共 '+res.length+' 条'+(res.length>50?'，显示前 50 条':'')+'</div>'+h : '<div class="cnt">无结果</div>';
+    out.style.display='block';
+  });
+}
+var timer; document.getElementById('q').addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(run,150); });
+document.querySelectorAll('.tab').forEach(function(b){ b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');}); b.classList.add('on'); col=b.dataset.c; run(); }); });
+})();
 document.querySelectorAll('.btn').forEach(function(b){
   b.addEventListener('click',function(){
     var s=b.dataset.series, m=b.dataset.month;
@@ -147,4 +209,11 @@ if __name__ == "__main__":
         own = [x for x in items if x["series"] == key]
         open(os.path.join(BASE, f"archive-{key}.html"), "w", encoding="utf-8").write(
             build_archive(key, name, own))
-    print("issues:", len(items))
+    idx = []
+    for it in items:
+        for a in it["arts"]:
+            if a["t"]:
+                idx.append(dict(id=a["id"], t=a["t"], s=a["s"], a=a["a"], c=it["series"], n=it["name"],
+                                d=it["iso"], f=it["file"]))
+    json.dump(idx, open(os.path.join(BASE, "search-index.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    print("issues:", len(items), "articles:", len(idx))
