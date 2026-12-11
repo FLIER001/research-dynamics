@@ -32,38 +32,6 @@ a:hover{text-decoration:underline;}
 .entry-no{color:var(--accent);}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
-
-/* 右侧目录 */
-#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
-font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
-border-radius:0;cursor:pointer;}
-body.toc-open #tocbtn{opacity:0;pointer-events:none;}
-#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
-border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
-transition:transform .18s ease;font-size:14px;line-height:1.5;}
-body.toc-open #toc{transform:none;}
-#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
-#toc ol{list-style:none;margin:0;padding:0;}
-#toc li{margin:0;}
-#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
-#toc a:active,#toc a.on{color:var(--accent);}
-#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
-padding:6px 8px;cursor:pointer;font-family:inherit;}
-@media (min-width:1120px){
- body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
- main{margin:24px 0 0;flex:0 0 auto;}
- #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
-  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
- #toc .close{display:none;}
- #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
- #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
- #toc a.on{color:var(--accent);font-weight:700;}
- #tocbtn{display:none;}
-}
-p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
-p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
-p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -72,7 +40,13 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>一、国内</h2>
 <article>
-<h3><span class="entry-no">1. </span>国家医保局公布职工医保个人账户家庭共济数据</h3>
+<h3><span class="entry-no">1. </span>中央经济工作会议部署2027年经济工作</h3>
+<p class="src"><span class="lab">来源：</span>中共中央、国务院，就业，2026年12月10日，会议公报。 <a href="https://www.gov.cn/yaowen/liebiao/202612/content_7088335.htm" rel="noopener">https://www.gov.cn/yaowen/liebiao/202612/content_7088335.htm</a></p>
+<p class="abs"><span class="lab">摘要：</span>12月9日至10日中央经济工作会议在北京举行，习近平发表重要讲话，李强作总结讲话，会议总结2026年经济工作并部署2027年经济工作，把实施扩大内需战略和就业优先战略摆在突出位置。会议提出实施更加积极有效的财政政策和适度宽松的货币政策，综合运用降准降息等工具，深入推进人工智能+行动，加强对人工智能就业影响的监测评估和有效应对，构建就业友好型发展方式，实施稳岗扩容提质行动。民生方面适当提高城乡居民基础养老金和退休人员基本养老金，年底前向几类困难群众发放一次性生活补助，落实养老和生育支持政策，推进健康优先发展，实施医疗卫生强基工程。</p>
+</article>
+
+<article>
+<h3><span class="entry-no">2. </span>国家医保局公布职工医保个人账户家庭共济数据</h3>
 <p class="src"><span class="lab">来源：</span>国家医保局，卫生健康，2026年12月10日，数据发布。 <a href="https://www.gd.gov.cn/zwgk/zcjd/gnzcsd/content/post_4992034.html" rel="noopener">https://www.gd.gov.cn/zwgk/zcjd/gnzcsd/content/post_4992034.html</a></p>
 <p class="abs"><span class="lab">摘要：</span>国家医保局发布数据，2026年1至11月全国职工医保个人账户省内家庭共济金额574.78亿元。医保钱包2.0版11月28日上线后全面实现职工医保个人账户全国跨省共济，截至12月7日跨省共济超434.28万人次，共济资金30.96亿元。</p>
 </article>
@@ -80,112 +54,77 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>二、国外</h2>
 <article>
-<h3><span class="entry-no">2. </span>美国劳工部发布401(k)另类资产受托人最终规则</h3>
+<h3><span class="entry-no">3. </span>美国劳工部发布401(k)另类资产受托人最终规则</h3>
 <p class="src"><span class="lab">来源：</span>美国劳工部，社会保障，2026年12月10日，最终规则，文号 2026-25049。 <a href="https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives" rel="noopener">https://www.federalregister.gov/documents/2026/12/10/2026-25049/fiduciary-duties-in-selecting-designated-investment-alternatives</a></p>
 <p class="abs"><span class="lab">摘要：</span>劳工部雇员福利保障局发布最终规则，明确受托人为参与者自主账户计划选择指定投资选择时须履行的审慎义务，设立业绩、费用、流动性、估值、基准与复杂性六因素安全港，客观全面审慎考量六因素并作出合理判断即视为履行审慎义务。规则不强制配置另类资产，不适用于自主经纪账户，不溯及既往，将于2027年2月16日生效。规则落实2025年8月第14330号行政令，拟议规则收到4.7万余条意见。</p>
 </article>
 <article>
-<h3><span class="entry-no">3. </span>英国修订移民规则，技术工人永居标准年限延至10年</h3>
+<h3><span class="entry-no">4. </span>英国修订移民规则，技术工人永居标准年限延至10年</h3>
 <p class="src"><span class="lab">来源：</span>英国内政部，人口，2026年12月10日，移民规则修订，文号 HC 791。 <a href="https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026" rel="noopener">https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026</a></p>
 <p class="abs"><span class="lab">摘要：</span>内政部向议会提交移民规则修订 HC 791，临时短缺清单由52个职业再减至28个，自2027年1月1日起签发的担保证书适用，全部有效期至2028年7月31日，延期须经移民咨询委员会再审；移民薪资清单2026年12月31日关闭，2027年1月1日废止。技术工人永居标准年限由5年延至10年，自2027年1月27日起实施，符合条件的医护人员保留5年路径；自2024年7月以来累计取消146个职业，工作签证签发量较峰值下降63%。</p>
 </article>
 <article>
-<h3><span class="entry-no">4. </span>美国总统签署限制外国极端主义入境行政令</h3>
+<h3><span class="entry-no">5. </span>美国总统签署限制外国极端主义入境行政令</h3>
 <p class="src"><span class="lab">来源：</span>美国白宫，人口，2026年12月11日05时28分，总统行政令。 <a href="https://www.whitehouse.gov/presidential-actions/2026/12/protecting-americans-from-foreign-extremism/" rel="noopener">https://www.whitehouse.gov/presidential-actions/2026/12/protecting-americans-from-foreign-extremism/</a></p>
 <p class="abs"><span class="lab">摘要：</span>总统签署保护美国人免受外国极端主义侵害行政令，要求国务院在签证审批中审查申请人是否从事、煽动或支持针对妇女儿童的性犯罪、对儿童的化学或手术致残、人口贩运、针对妇女、执法人员与公职人员的暴力、骗取政府福利等8类行为，移民签证另须审查是否对美国公民、文化、政府、制度或建国原则怀有敌意。行政令将相关授权下放给国务卿，并指示移民局按移民与国籍法相关条款调整指南。</p>
 </article>
 <article>
-<h3><span class="entry-no">5. </span>美国卫生部收紧临时家庭援助工作参与率计算规则</h3>
+<h3><span class="entry-no">6. </span>美国卫生部收紧临时家庭援助工作参与率计算规则</h3>
 <p class="src"><span class="lab">来源：</span>美国卫生与公众服务部，社会保障，2026年12月10日，最终规则，文号 2026-25055。 <a href="https://www.federalregister.gov/documents/2026/12/10/2026-25055/work-participation-rate-calculation-changes-recalibration-of-the-caseload-reduction-credit-and" rel="noopener">https://www.federalregister.gov/documents/2026/12/10/2026-25055/work-participation-rate-calculation-changes-recalibration-of-the-caseload-reduction-credit-and</a></p>
 <p class="abs"><span class="lab">摘要：</span>卫生部儿童与家庭管理局发布最终规则，落实2023年财政责任法案第303条，个案减少抵免基准年由2005财年重置为2015财年，自2025年10月1日起适用，月补助低于35美元的个案不再计入临时家庭援助工作参与率计算。基准年重置将提高各州须达到的工作参与率门槛，规则当日生效。</p>
 </article>
 <article>
-<h3><span class="entry-no">6. </span>法国扩大受骚乱影响小企业部分失业特别补助适用范围</h3>
+<h3><span class="entry-no">7. </span>法国扩大受骚乱影响小企业部分失业特别补助适用范围</h3>
 <p class="src"><span class="lab">来源：</span>法国劳动部，就业，2026年12月10日，法令，文号 2026-1139。 <a href="https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222197/decret-n-2026-1139-du-8-decembre-2026-modifiant-le-decret-n-2026-995-du-27/" rel="noopener">https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222197/decret-n-2026-1139-du-8-decembre-2026-modifiant-le-decret-n-2026-995-du-27/</a></p>
 <p class="abs"><span class="lab">摘要：</span>劳动部发布法令，修订2026年10月27日第2026-995号法令，将部分失业特别补助适用范围由仅在2026年10月17日至18日骚乱中受损的企业，扩大至在城市骚乱中受损的250人以下小企业，补助期为2026年10月17日至2027年1月31日。特别补助将部分失业津贴补足至全额，雇主零负担，雇员按毛工资60%领取，最低工资者按100%领取，法令自2026年12月11日起生效。</p>
 </article>
 <article>
-<h3><span class="entry-no">7. </span>法国延长拖欠抚养费分期偿还期限至60个月</h3>
+<h3><span class="entry-no">8. </span>法国延长拖欠抚养费分期偿还期限至60个月</h3>
 <p class="src"><span class="lab">来源：</span>法国卫生部，社会保障，2026年12月10日，法令，文号 2026-1144。 <a href="https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222730/decret-n-2026-1144-du-8-decembre-2026-relatif-au-recouvrement-des-pensions/" rel="noopener">https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222730/decret-n-2026-1144-du-8-decembre-2026-relatif-au-recouvrement-des-pensions/</a></p>
 <p class="abs"><span class="lab">摘要：</span>卫生部发布法令，落实2026年社会保障筹资法第98条，家庭补助金库与农业互助金库通过直接支付追缴拖欠抚养费的分期偿还期限由最长24个月延至60个月，按债务人支付能力确定，还款追缴期由2年延至5年。直接支付程序在欠款结清或第60期付款时结束，法令自2026年12月11日起生效。</p>
 </article>
 <article>
-<h3><span class="entry-no">8. </span>法国无家可归者人数较2012年翻倍</h3>
+<h3><span class="entry-no">9. </span>法国无家可归者人数较2012年翻倍</h3>
 <p class="src"><span class="lab">来源：</span>法国国家统计与经济研究所，社会保障，2026年12月10日，研究报告，《Insee Première》第2141期。 <a href="https://www.insee.fr/fr/statistiques/9182850" rel="noopener">https://www.insee.fr/fr/statistiques/9182850</a></p>
 <p class="abs"><span class="lab">摘要：</span>国家统计与经济研究所与社会事务统计研究局联合发布调查，2025年春季法国本土无家可归者34.3万人，其中未成年人11万人，占三分之一，露宿者3.92万人。可比口径下无家可归者由2012年的14.3万人增至28.1万至29万人，约翻倍；16岁以上无家可归者中84%为移民，2012年为64%。调查于2025年4至7月在110个城市地区访谈1.6万人，为2012年以来首次同类调查。</p>
 </article>
 <article>
-<h3><span class="entry-no">9. </span>英国发布孕产与新生儿行动计划第一阶段</h3>
+<h3><span class="entry-no">10. </span>英国发布孕产与新生儿行动计划第一阶段</h3>
 <p class="src"><span class="lab">来源：</span>英国卫生与社会保健部，卫生健康，2026年12月10日，行动计划。 <a href="https://www.gov.uk/government/news/70-million-to-boost-safety-and-care-for-women-and-babies" rel="noopener">https://www.gov.uk/government/news/70-million-to-boost-safety-and-care-for-women-and-babies</a></p>
 <p class="abs"><span class="lab">摘要：</span>卫生与社会保健部发布孕产与新生儿行动计划第一阶段，投入7000万英镑提升孕产安全，其中约500万英镑为英格兰每家产科单位配备助产领导，最高5000万英镑改善分诊设施与设备，最高1500万英镑用于丧亲支持与孕产心理健康服务。计划首次设定全国目标，5年内将孕产与新生儿结局不平等减半，10年内消除，每位孕妇由指定助产士及团队提供孕前至产后连续照护，2029年3月前全面提供。</p>
 </article>
 <article>
-<h3><span class="entry-no">10. </span>法国修订共享医疗档案，纳入职业健康内容</h3>
+<h3><span class="entry-no">11. </span>法国修订共享医疗档案，纳入职业健康内容</h3>
 <p class="src"><span class="lab">来源：</span>法国卫生部，卫生健康，2026年12月10日，法令，文号 2026-1145。 <a href="https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222748/decret-n-2026-1145-du-8-decembre-2026-relatif-au-dossier-medical-partage-et/" rel="noopener">https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222748/decret-n-2026-1145-du-8-decembre-2026-relatif-au-dossier-medical-partage-et/</a></p>
 <p class="abs"><span class="lab">摘要：</span>卫生部发布法令，修订共享医疗档案，新增由职业健康专业人员填写的职业健康栏目，职业医生查阅须经持有人明确同意且仅限个人随访必需数据。未成年患者可要求不将避孕处方存入档案，经共享医疗档案发送的联络信视为已交患者，告知会诊期限由2周延至4周、1个月延至2个月，法令自2026年12月11日起生效。</p>
 </article>
 <article>
-<h3><span class="entry-no">11. </span>法国设立医疗暴力全国协调平台</h3>
+<h3><span class="entry-no">12. </span>法国设立医疗暴力全国协调平台</h3>
 <p class="src"><span class="lab">来源：</span>法国卫生部，卫生健康，2026年12月10日，法令，文号 2026-1146。 <a href="https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222785/decret-n-2026-1146-du-8-decembre-2026-portant-creation-dun-traitement-de/" rel="noopener">https://droit.jurisfac.org/sources/jorf/JORFTEXT000055222785/decret-n-2026-1146-du-8-decembre-2026-portant-creation-dun-traitement-de/</a></p>
 <p class="abs"><span class="lab">摘要：</span>卫生部发布法令，设立医疗暴力全国协调平台个人数据处理系统，由医疗服务总局运行，收集并转办卫生与社会医疗机构工作人员遭受人身或财产侵害的报告，可视需要转交职业公会、大区卫生局与雇主。数据在报告结案后保存1年，归档最长10年，平台每年发布统计与建议年度报告，法令自2026年12月11日起生效。</p>
 </article>
 <article>
-<h3><span class="entry-no">12. </span>日本提出2027年度介护报酬改定方向</h3>
+<h3><span class="entry-no">13. </span>日本提出2027年度介护报酬改定方向</h3>
 <p class="src"><span class="lab">来源：</span>日本厚生劳动省，社会保障，2026年12月10日，第279回社会保障审议会介護給付費分科会提案，厚生劳动省会议页已核实会议日期与议题。 <a href="https://www.mhlw.go.jp/stf/newpage_77815.html" rel="noopener">https://www.mhlw.go.jp/stf/newpage_77815.html</a></p>
 <p class="abs"><span class="lab">摘要：</span>厚生劳动省在第279回社会保障审议会介護給付費分科会上提出2027年度介护报酬改定方向，护理职员待遇改善加算由现行6档并为3档，最低档相当部分并入基本报酬，新增加算主要用于基本工资上调。调查显示，领取加算的服务机构全职护理职员月均工资由2025年7月的34.3万日元升至2026年7月的35.971万日元，增加1.671万日元。运营基准方面，事故预防措施由设施服务扩大至全部非设施服务并设1年过渡期，客户骚扰预防措施成为全部服务提供者的义务，加算率与施行日期尚未确定。</p>
 </article>
 <article>
-<h3><span class="entry-no">13. </span>德国联邦与各州通过第二份现代化议程进展报告</h3>
+<h3><span class="entry-no">14. </span>德国联邦与各州通过第二份现代化议程进展报告</h3>
 <p class="src"><span class="lab">来源：</span>德国联邦数字化与国家现代化部，社会保障，2026年12月10日，进展报告。 <a href="https://bmds.bund.de/aktuelles/pressemitteilungen/detail/ein-jahr-foederale-modernisierungsagenda-130-massnahmen-spuerbar-vorangebracht" rel="noopener">https://bmds.bund.de/aktuelles/pressemitteilungen/detail/ein-jahr-foederale-modernisierungsagenda-130-massnahmen-spuerbar-vorangebracht</a></p>
 <p class="abs"><span class="lab">摘要：</span>联邦政府与各州总理通过第二份联邦现代化议程进展报告，223项措施中130项取得决定性进展。2027年第一季度将推出首批措施，儿童金自2027年3月起免申请发放，数字钱包自2027年1月2日启用，70岁以上人员身份证自2027年1月1日起无限期有效，法定企业报告义务至少三分之一将于2028年1月1日前取消。</p>
 </article>
 <article>
-<h3><span class="entry-no">14. </span>美国医保服务中心延长医院准入规则终稿期限</h3>
+<h3><span class="entry-no">15. </span>美国医保服务中心延长医院准入规则终稿期限</h3>
 <p class="src"><span class="lab">来源：</span>美国卫生与公众服务部医疗保险和医疗补助服务中心，卫生健康，2026年12月10日，延期通知，文号 CMS-3481-RCN。 <a href="https://www.federalregister.gov/documents/2026/12/10/2026-25135/medicare-and-medicaid-programs-hospital-condition-of-participation-prohibiting-sex-rejecting" rel="noopener">https://www.federalregister.gov/documents/2026/12/10/2026-25135/medicare-and-medicaid-programs-hospital-condition-of-participation-prohibiting-sex-rejecting</a></p>
 <p class="abs"><span class="lab">摘要：</span>医疗保险和医疗补助服务中心发布通知，将2025年12月19日拟议规则的终稿发布期限延至2027年12月31日，该拟议规则拟以禁止18岁以下未成年人接受相关程序作为医院参与联邦医疗保险与医疗补助的条件。延期理由是收到约3万条意见且问题复杂，未能按原定2026年12月目标完成，依据社会保障法第1871(a)(3)(B)条。</p>
 </article>
 <article>
-<h3><span class="entry-no">15. </span>美国人事管理办公室撤回家庭与医疗休假法直接最终规则</h3>
+<h3><span class="entry-no">16. </span>美国人事管理办公室撤回家庭与医疗休假法直接最终规则</h3>
 <p class="src"><span class="lab">来源：</span>美国人事管理办公室，就业，2026年12月10日，撤回通知，文号 2026-25075。 <a href="https://www.federalregister.gov/documents/2026/12/10/2026-25075/family-and-medical-leave-act-withdrawal" rel="noopener">https://www.federalregister.gov/documents/2026/12/10/2026-25075/family-and-medical-leave-act-withdrawal</a></p>
 <p class="abs"><span class="lab">摘要：</span>人事管理办公室撤回2026年10月15日发布的直接最终规则，该规则拟对家庭与医疗休假法实施细则作技术性修订以纳入多项成文法修正。因意见征集期内收到重大不利意见而撤回，撤回自2026年12月10日起生效，相关意见将在后续规则制定中处理。</p>
 </article>
 </section>
-<footer>本期 15 条 · 2026年12月11日</footer>
-<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
+<footer>本期 16 条 · 2026年12月11日</footer>
 </main>
-<!--toc:start-->
-<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
-<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
-<script>
-(function(){
- var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
- var heads=[].slice.call(document.querySelectorAll('main section > h2'));
- var links=[];
- heads.forEach(function(h,i){
-   var id='s'+(i+1);
-   var sec=h.parentNode; sec.id=sec.id||id;
-   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
-   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
-   links.push({a:a,sec:sec});
- });
- function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
- btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
- nav.querySelector('.close').addEventListener('click',close);
- list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- nav.addEventListener('click',function(e){e.stopPropagation();});
- if('IntersectionObserver' in window && links.length){
-   var io=new IntersectionObserver(function(es){
-     es.forEach(function(en){
-       if(!en.isIntersecting)return;
-       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
-     });
-   },{rootMargin:'-15% 0px -70% 0px'});
-   links.forEach(function(l){io.observe(l.sec);});
- }
-})();
-</script>
-<!--toc:end-->
-
 </body>
 </html>
