@@ -12,6 +12,158 @@ SERIES = [
     ("academic", "学术研究前沿", "academic-frontier"),
 ]
 TAG = {"academic": '<span class="tag">周更</span>'}
+# 各栏目来源网站，按重要性排序；首页每个栏目的日历后以可折叠列表展示
+SOURCES = {
+    "brief": [
+        ("观点", [
+            ("The Economist", "https://www.economist.com/"),
+            ("Financial Times", "https://www.ft.com/"),
+        ]),
+        ("要闻", [
+            ("The Wall Street Journal", "https://www.wsj.com/"),
+            ("Bloomberg", "https://www.bloomberg.com/"),
+            ("Reuters", "https://www.reuters.com/"),
+            ("MIT Technology Review", "https://www.technologyreview.com/"),
+        ]),
+    ],
+    "research": [
+        ("智库", [
+            ("Brookings Institution", "https://www.brookings.edu/"),
+            ("RAND Corporation", "https://www.rand.org/"),
+            ("CSIS", "https://www.csis.org/"),
+            ("Carnegie Endowment for International Peace", "https://carnegieendowment.org/"),
+            ("Council on Foreign Relations", "https://www.cfr.org/"),
+            ("Chatham House", "https://www.chathamhouse.org/"),
+            ("IISS", "https://www.iiss.org/"),
+            ("Bruegel", "https://www.bruegel.org/"),
+            ("PIIE", "https://www.piie.com/"),
+            ("CEPR（VoxEU）", "https://cepr.org/"),
+            ("Center for Global Development", "https://www.cgdev.org/"),
+            ("Kiel Institute", "https://www.kielinstitut.de/"),
+            ("Institute for Fiscal Studies", "https://ifs.org.uk/"),
+            ("CSET", "https://cset.georgetown.edu/"),
+            ("Stanford HAI", "https://hai.stanford.edu/"),
+            ("McKinsey Global Institute", "https://www.mckinsey.com/mgi/our-research"),
+            ("Goldman Sachs Research", "https://www.goldmansachs.com/intelligence"),
+        ]),
+        ("国际组织", [
+            ("IMF", "https://www.imf.org/"),
+            ("World Bank", "https://www.worldbank.org/"),
+            ("OECD", "https://www.oecd.org/"),
+            ("ILO", "https://www.ilo.org/"),
+            ("BIS", "https://www.bis.org/"),
+            ("UN DESA", "https://www.un.org/en/desa"),
+            ("UNDP", "https://www.undp.org/"),
+            ("UNCTAD", "https://unctad.org/"),
+            ("WTO", "https://www.wto.org/"),
+            ("WHO", "https://www.who.int/"),
+            ("UNESCO", "https://www.unesco.org/"),
+            ("ADB", "https://www.adb.org/"),
+        ]),
+        ("政策分析平台", [
+            ("Foreign Affairs", "https://www.foreignaffairs.com/"),
+            ("Project Syndicate", "https://www.project-syndicate.org/"),
+            ("Foreign Policy", "https://foreignpolicy.com/"),
+        ]),
+        ("机构研究博客", [
+            ("OpenAI News", "https://openai.com/news/"),
+            ("Anthropic Research", "https://www.anthropic.com/research"),
+            ("Google Research Blog", "https://research.google/blog/"),
+            ("Microsoft Research Blog", "https://www.microsoft.com/en-us/research/blog/"),
+            ("Meta AI Blog", "https://ai.meta.com/blog/"),
+            ("NVIDIA Developer Blog", "https://developer.nvidia.com/blog/"),
+        ]),
+        ("学者", [
+            ("Sam Altman", "https://blog.samaltman.com/"),
+            ("Dario Amodei", "https://www.darioamodei.com/"),
+            ("Ethan Mollick", "https://www.oneusefulthing.org/"),
+            ("Jason Furman", "https://econvitals.org/"),
+            ("Anton Korinek", "https://www.korinek.com/"),
+            ("Erik Brynjolfsson", "https://hai.stanford.edu/people/erik-brynjolfsson"),
+            ("Dani Rodrik", "https://rodrik.typepad.com/"),
+            ("David Autor", "https://economics.mit.edu/people/faculty/david-h-autor"),
+        ]),
+    ],
+    "policy": [
+        ("中国", [
+            ("中国政府网政策文件库", "https://sousuo.www.gov.cn/zcwjk/policyDocumentLibrary"),
+            ("人力资源和社会保障部", "https://www.mohrss.gov.cn/"),
+            ("国家卫生健康委员会", "https://www.nhc.gov.cn/"),
+            ("国家发展和改革委员会", "https://www.ndrc.gov.cn/"),
+            ("国家统计局", "https://www.stats.gov.cn/"),
+            ("国家互联网信息办公室", "https://www.cac.gov.cn/"),
+            ("国家医疗保障局", "https://www.nhsa.gov.cn/"),
+        ]),
+        ("美国", [
+            ("Federal Register", "https://www.federalregister.gov/"),
+            ("White House", "https://www.whitehouse.gov/"),
+            ("HHS", "https://www.hhs.gov/"),
+            ("CMS", "https://www.cms.gov/"),
+            ("Department of Labor", "https://www.dol.gov/"),
+            ("Social Security Administration", "https://www.ssa.gov/"),
+            ("Congress.gov", "https://www.congress.gov/"),
+        ]),
+        ("欧盟", [
+            ("European Commission", "https://commission.europa.eu/"),
+            ("EUR-Lex", "https://eur-lex.europa.eu/"),
+            ("Eurostat", "https://ec.europa.eu/eurostat"),
+        ]),
+        ("英国", [
+            ("GOV.UK", "https://www.gov.uk/"),
+            ("Department for Work and Pensions", "https://www.gov.uk/government/organisations/department-for-work-pensions"),
+            ("Department of Health and Social Care", "https://www.gov.uk/government/organisations/department-of-health-and-social-care"),
+            ("NHS England", "https://www.england.nhs.uk/"),
+            ("Office for National Statistics", "https://www.ons.gov.uk/"),
+            ("Competition and Markets Authority", "https://www.gov.uk/government/organisations/competition-and-markets-authority"),
+        ]),
+        ("日本", [
+            ("首相官邸", "https://www.kantei.go.jp/"),
+            ("厚生劳动省", "https://www.mhlw.go.jp/"),
+            ("经济产业省", "https://www.meti.go.jp/"),
+            ("数字厅", "https://www.digital.go.jp/"),
+            ("内阁府", "https://www.cao.go.jp/"),
+            ("统计局", "https://www.stat.go.jp/"),
+        ]),
+        ("德国", [
+            ("联邦政府", "https://www.bundesregierung.de/"),
+            ("联邦劳动和社会事务部", "https://www.bmas.de/"),
+            ("联邦卫生部", "https://www.bundesgesundheitsministerium.de/"),
+            ("联邦教育和研究部", "https://www.bmbf.de/"),
+            ("联邦统计局", "https://www.destatis.de/"),
+        ]),
+        ("法国", [
+            ("法国政府", "https://www.gouvernement.fr/"),
+            ("劳动部", "https://travail-emploi.gouv.fr/"),
+            ("卫生部", "https://sante.gouv.fr/"),
+            ("INSEE", "https://www.insee.fr/"),
+            ("DREES", "https://drees.solidarites-sante.gouv.fr/"),
+        ]),
+    ],
+    "academic": [
+        ("工作论文", [
+            ("NBER", "https://www.nber.org/"),
+            ("CEPR", "https://cepr.org/"),
+            ("IZA", "https://www.iza.org/"),
+        ]),
+        ("期刊", [
+            ("Quarterly Journal of Economics", "https://academic.oup.com/qje"),
+            ("Journal of Political Economy", "https://www.journals.uchicago.edu/journals/jpe"),
+            ("Review of Economic Studies", "https://academic.oup.com/restud"),
+            ("American Economic Review", "https://www.aeaweb.org/journals/aer"),
+            ("PNAS", "https://www.pnas.org/"),
+            ("Nature", "https://www.nature.com/"),
+            ("Nature Medicine", "https://www.nature.com/nm/"),
+            ("Management Science", "https://pubsonline.informs.org/journal/mnsc"),
+            ("The Lancet Planetary Health", "https://www.thelancet.com/journals/lanplh/home"),
+            ("Journal of Economic Inequality", "https://link.springer.com/journal/10888"),
+            ("Journal of European Social Policy", "https://journals.sagepub.com/home/esp"),
+            ("Ageing & Society", "https://www.cambridge.org/core/journals/ageing-and-society"),
+            ("Journal of Social Policy", "https://www.cambridge.org/core/journals/journal-of-social-policy"),
+            ("Social Policy & Administration", "https://onlinelibrary.wiley.com/journal/14679515"),
+            ("Population and Development Review", "https://onlinelibrary.wiley.com/journal/17284457"),
+        ]),
+    ],
+}
 WEEK = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 WK = ["一", "二", "三", "四", "五", "六", "日"]
 
@@ -122,6 +274,22 @@ def page(title, body, series=None):
 <body{attr}><main>{body}</main></body></html>"""
 
 
+def sources_html(key):
+    groups = SOURCES.get(key)
+    if not groups:
+        return ""
+    out = ['<details class="srcs"><summary>来源网站</summary>']
+    for label, links in groups:
+        if label:
+            out.append(f'<p class="srcs-h">{label}</p>')
+        out.append("<ul>")
+        for name, url in links:
+            out.append(f'<li><a href="{url}">{name}</a></li>')
+        out.append("</ul>")
+    out.append("</details>")
+    return "".join(out)
+
+
 def build_home(items):
     parts = ["<h1>研究动态</h1>", SEARCH_BOX]
     for key, name, _ in SERIES:
@@ -135,9 +303,9 @@ def build_home(items):
             panels.append(f'<div class="panel" data-series="{key}" data-month="{y}-{m:02d}"{style}>{cal_html(own, y, m)}</div>')
         if btns:
             head = f'<h2>{name}{TAG.get(key, "")}</h2><a class="arch" href="archive-{key}.html">归档</a>'
-            parts.append(f'<div class="grp" data-series="{key}"><div class="head">\n{head}\n</div><div class="btns">{"".join(btns)}</div>{"".join(panels)}</div>')
+            parts.append(f'<div class="grp" data-series="{key}"><div class="head">\n{head}\n</div><div class="btns">{"".join(btns)}</div>{"".join(panels)}{sources_html(key)}</div>')
         else:
-            parts.append(f'<div class="grp" data-series="{key}"><div class="head">\n<h2>{name}{TAG.get(key, "")}</h2>\n</div></div>')
+            parts.append(f'<div class="grp" data-series="{key}"><div class="head">\n<h2>{name}{TAG.get(key, "")}</h2>\n</div>{sources_html(key)}</div>')
     parts.append("""<script>
 (function(){
 var DATA=null, col='';
