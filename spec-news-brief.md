@@ -1,66 +1,53 @@
-# 要闻观点摘编 · 任务规范（固定不变）
+# 全球重要经济政策观点与要闻简报：内容规范
 
-## 截止与窗口
-- 每日北京时间 08:35 为截止点，覆盖前一日 08:35 至当日 08:35，共 24 小时。
-- 截止之后发布的内容归下一期；窗口内无符合内容就不收，不拿旧文凑数，不要求每个来源每期都出现。
+用户 2026-12-09 确认的完整内容规范，此后历次修订均已同步。本文件为仓库同步副本，执行依据为作者本地维护的规范原文；全局规则、模板、发布与核查原则另见作者本地共用文件，本文件不再重复。
 
-## 检索顺序
-- 单一来源先用专用渠道（镜像、RSS、转载页、站点搜索接口），能直达就不绕道搜索引擎。
-- 需要检索、核对或专用渠道失效时：codex_search → tavily（必要时 tavily_extract）→ web_search 兜底；某个工具不可用就跳下一个，不反复重试。
-- codex 对 reuters.com 检索为空，不能当兜底。
-- 每条必须有可点击链接；Google News 跳转页不能作为引用链接。
+## 一、时间窗口
 
-## 来源与入口
+- 每天北京时间 08:00 运行，时区 Asia/Shanghai。覆盖前一日 08:00 至当日 08:00 的 24 小时窗口，起点计入、截止时刻不计。
+- 只收录原始首发时间落在窗口内的内容。逐篇核实实际发布日期和时间，统一换算为北京时间（UTC+8）。不得以搜索引擎收录、抓取时间、页面更新时间或社交媒体推广时间作为首发时间。没有可靠首发时间证据的，不得直接纳入。
+- 数量不足不得用窗口外旧文章填充；符合条件的少，就按实际数量发布。
 
-观点来源（Economist 与 FT 为必查两家：窗口内全部相关栏目、专题与作者页先建完整候选清单再逐篇核对，合格文章全部纳入观点）：
-- The Economist：官方 RSS `https://www.economist.com/latest/rss.xml`（300 条，只有标题与链接、无摘要）建候选清单；原站正文付费墙，tavily_extract 只到首段，写摘要标注「仅读到首段」。中文导读走 `https://news.sisuer.cn/tag/economist/` 取最新一期，URL 加 `.md` 取该期综述与中英目录，标「第三方导读，非原文」。
-- FT：`https://www.ft.com/rss/` 下 world、markets、opinion、companies、economy、technology、global-economy、financials、climate-capital、lex、us、energy、trade 等栏目 feed，各 25 条，按 pubDate 筛窗口、按标题去重。原站正文 403 且付费墙，tavily_extract 也取不到；用 RSS 的 description 与页面 og:description（`/root/web-agent/run_page.sh` 拿到标题与导语），摘要只写导语支持的内容并标「仅读到导语」。FT 中文网首页可开但正文跳登录，不当作正文来源。
-- 全文口径：Economist 与 FT 只用 RSS／导语或首段，摘要标注「仅读到导语/首段」，中文细节用 sisuer 综述补；用户已定先不接全文，不再为此重查。
-- Foreign Affairs：`https://www.foreignaffairs.com/rss.xml`，curl 直连抓正文，失败时检索转载。
-- Project Syndicate：`https://www.project-syndicate.org/rss`；带免费账号 Cookie 仍只能读到导言，标注「仅读到导言」。
-- Foreign Policy：`https://foreignpolicy.com/feed/`（feed 带 content:encoded）；原页对自动化检测返回技术故障页，正文用 tavily_extract 取全文。
-- Lawfare：`https://www.lawfaremedia.org/feeds/articles`（可能 403，失败转检索 lawfaremedia.org）；War on the Rocks：`https://warontherocks.com/feed/`。
-- VoxEU：cepr.org 整站 Cloudflare 403，`rss.xml` 是空 channel，browser 停在「Just a moment」。用 tavily_search（site:cepr.org）发现专栏，再 tavily_extract 取全文，这条路线实测可拿到完整正文。
-- Bruegel：`https://www.bruegel.org/rss.xml`（10 条，带摘要）；PIIE 无公开 RSS，`https://www.piie.com/research/publications` 直连 200，旧 /publications 已 403 重定向。
-- Noema：`https://www.noemamag.com/feed/`。
+## 二、检索方法（先取 FreshRSS 存档，再回原渠道确认补齐）
 
-新闻来源：
-- WSJ：镜像 `https://nav.daven.us/wsj/` 只列标题与 wsj.com 原站链接（`?url=` 参数同样只回列表），不能取正文。原站 curl 401、browser 停在「Please enable JS and disable any ad blocker」。正文用 tavily_extract（实测首两段）或 tavily_search 片段，标注「仅读到导语」；时间核对用 Google News RSS `site:wsj.com when:1d`。`feeds.a.dj.com` 的 RSS 已停更，不用。
-- Bloomberg：`https://feeds.bloomberg.com/markets/news.rss`、`https://feeds.bloomberg.com/politics/news.rss`（markets 偶发超时，重试一次）；原站 curl 403，正文用 browser（`/root/web-agent/run_page.sh`）读付费墙前几段，tavily_extract 对原站失败。
-- Reuters：原站、RSS 均 401，tavily_extract 也取不到；用 tavily_search（topic=news、time_range=day、include_domains=reuters.com）拿标题与首段，或 Google News RSS 发现，正文从可直连转载（Japan Times、BNN Bloomberg、swissinfo、CNA）取；标注「路透稿件，转载」，全无可读转载时写明。
-- NYT World：`https://rss.nytimes.com/services/xml/rss/nyt/World.xml`（59 条）；curl 403、browser 被同一广告拦截提示挡住，正文用 tavily_extract 取全文。
-- Politico：美国版用 `https://rss.politico.com/politics-news.xml`（200，约 20 条，带 content:encoded）；Politico Europe 的 feed 403 Cloudflare，用 browser 打开站点取正文。
-- Nikkei Asia：`https://asia.nikkei.com/rss/feed/nar`（51 条，无摘要）；curl 超时，browser 可开但付费墙只放前 3 段，摘要标注「仅读到开头」。
-- Al Jazeera：`https://www.aljazeera.com/xml/rss/all.xml`；France 24：`https://www.france24.com/en/rss`。
-- Rest of World：`https://restofworld.org/feed/` 对本机 IP 回 429，改用 browser 打开站点与文章；MIT Technology Review：`https://www.technologyreview.com/feed/`，正文直连可读（产品评测与纯消费科技不收）。
-- AP：原站 feed 403 Cloudflare，browser 可正常打开站点与文章；也可用 Google News RSS 发现标题，转载时标注「美联稿件，转载」。
-- BBC World：`https://feeds.bbci.co.uk/news/world/rss.xml`；Guardian World：`https://www.theguardian.com/world/rss`（补位与交叉核对）。
+1. 每天先从自有服务器的 FreshRSS 存档取：只读查询存档条目（存 RSS pubDate、标题、摘要与原文链接），取窗口内《经济学人》9 个栏目、FT 7 个栏目、Bloomberg、MIT Technology Review 及 WSJ、Reuters 条目，窗口判定按 RSS pubDate，查询结果存档备查。FreshRSS 每半小时刷新并存档，不受栏目 RSS 滚出影响（FT 栏目 RSS 只有 25 条，早窗口条目当天就会滚出）。只读查询，不改动订阅与已读状态。
+2. 再回原渠道确认补齐：RSS 覆盖不全或非官方的部分不能只靠存档。《经济学人》Latest 与 FT Editorial、Business、国际首页未在 FreshRSS 订阅内，须直接拉官方 RSS 补齐；WSJ、Reuters 在 FreshRSS 里是 Google News 非官方源，只能作线索，纳入条目的首发时间与关键数字须回官方渠道或内置浏览器核实；存档摘要不足以判断观点/要闻分类或关键数据时，回官方 RSS 摘要或原文页确认。
+3. 《经济学人》原渠道：官方 Latest RSS `https://www.economist.com/latest/rss.xml` 及 Leaders、Finance and Economics、Business、International、China、By Invitation、Science and Technology、United States、Europe 栏目 RSS，逐篇核对 RSS pubDate。文章页直接拉取返回 403，摘要以 RSS 标题、副标题、公开摘要为准。2026-12-11 实测本机直接拉 RSS 本身也返回 403，改经自有服务器拉取，10 个栏目 RSS 全部 200；本机 403 时直接走这一路，不要反复重试本机，也不要因此放弃《经济学人》全量核查。
+4. FT 原渠道：Opinion、Markets、Economy、Technology、Work and Careers、Editorial、Companies、World、Business 栏目 RSS 及国际首页 RSS `https://www.ft.com/rss/home/international`，逐篇核对 pubDate。FT 多篇文章 RSS 时间集中在 05:00 UTC（北京时间 13:00），为原刊 RSS 批量发布时间，按 RSS pubDate 计入窗口。
+5. 观点只取《经济学人》与 FT。Foreign Affairs、Project Syndicate、Foreign Policy、VoxEU（CEPR）、Bruegel、PIIE 已于 2026-12-09 移入《智库与国际组织研究动态》栏目，本简报不再收录。
+6. 要闻来源：WSJ、Bloomberg、Reuters、MIT Technology Review。2026-12-11 实测 Reuters 公共 RSS 返回 401（本机与境外服务器均被拒，浏览器首页被 DataDome 拦截），WSJ 官方 RSS 仍返回 2025 年 1 月旧条目；两者官方 RSS 不可用时改用内置浏览器核查其首页与公开检索核实首发时间，并在文末注释如实披露未完成核查的部分。MIT Technology Review 只收有实质经济、产业、政策或社会影响的条目。
+7. 每期在文末注释中披露：Economist 与 FT 各自的候选数、已核实首发时间的数量、纳入数、排除数及主要原因，以及未完成核查的栏目或 RSS。绝不能把检索遗漏表述为没有相关文章；检索不完整时如实披露，不得写 0 篇或“没有相关文章”。
 
-## 数量与编排
-- 「一、观点」置于要闻之前：Economist 与 FT 的合格文章全部纳入，数量不设上限，不为压到十篇以内删减；其余来源择优补充，单一来源原则上最多 2 条。
-- 全量纳入不等于不筛：只排除纯体育、娱乐、文化消费、生活方式、活动预告、讣告、纯产品评测、无实质短讯与经济社会政策无关的内容；深度报道与分析型新闻属于观点，摘要中区分事实报道与评论判断。
-- 观点每篇 2–3 句，点明核心论点、关键依据或作用机制与作者/机构，优先呈现文章本身的增量判断，不复述新闻报道里的同一组事实。
-- 「二、要闻」5–10 条，每条不超过两句，写清事件事实、关键数字与主要影响；不足 5 条按实际数量刊发，不凑数。
-- 「今日主线」一句话串起当天最重要的 2–3 个点，放在标题之后、观点之前，浅色块突出。
-- 编排前先按底层事件建主题簇，不按单篇：同一事件、同一轮融资／IPO、同一项公司决策、同一政策进展或同一争议的多篇报道合并为一条，标题角度不同也合并；不拆成融资安排、竞争影响、政府反应、市场反应等多条。
-- 合并不等于混并：同一主体在窗口内彼此独立、时间与因果清楚分开且各有独立信息价值的事件可分别刊发，判断依据是底层事件是否相同，不是主体名称是否相同。
-- 合并条目用一个准确的中文标题、一段统一摘要，来源栏并列全部原始链接并逐一标明机构与日期；摘要综合共同事实，保留各来源有实质差异的角度，不逐家重复转述。
-- 同一事件跨观点与要闻出现时只留一处：观点留评论的机制或政策判断，要闻留事件事实；给不出不同增量就不重复呈现。
-- 观点与要闻之间不复述同一组事实：观点只写评论本身的新论点。
-- 按重要性排序，不按来源顺序机械排列。
-- 只有 RSS 摘要可读时只写摘要能支持的事实，不补正文细节。
+## 三、内容范围（主题筛选，适用于全部来源；先过主题关，再过观点/要闻分类关）
 
-## 排除
-- 活动预告、纯产品发布与评测、人物讣告、无实质内容的短讯、纯体育与娱乐文化消费类内容。
-- 窗口外的旧文、已在上一期收录的同一事实；同一事件有新的实质进展时只写新增部分。
+符合以下范围的实质性文章均应纳入：经济、金融、宏观经济和国际贸易；产业发展、企业经营和全球供应链；就业、工资、收入分配及社会保障；人工智能、数字经济和技术的经济社会影响；财政、货币、产业及公共政策；国际经济关系、地缘经济和全球治理；具有实质经济政策含义的制度、监管和治理分析。
 
-## 每条条目
-- 标题：准确凝练的中文标题，不保留英文原题。
-- 来源：中文资料名、发布机构、日期与可点击链接；转载与导读按上面的标注规则注明。
-- 文字：正式、凝练，不写免责套话，不用“本文/该文”指称发布形式。
+包括 Leaders、分析文章、评论、社论、深度报道、By Invitation 及具有独立分析价值的专题文章。
 
-## 兜底与出页
+排除纯体育、娱乐、文化消费、生活方式、活动预告、人物讣告、纯产品评测及没有实质经济政策关联的内容。
 
-- 出页前先查 `origin/main` 是否已有当天 `news-brief-YYYYMMDD.html`（本地根目录已有或 Pages 直链已 200 也算）：已存在就不生成、不覆盖，只回一行「今日已有出页，未重复生成」加该直链。
-- 文件名、主色、模板、目录注入、首页重建、推送与交付按 `AGENTS.md` 的「栏目与产物」「页面生产」「发布」「交付」。
-- 抓不到或整类渠道失效时按来源节标注，不编造、不用旧文凑数。
+## 四、观点/要闻分类标准（已确认，不得更改）
+
+1. 观点必须同时有明确论点/判断和机制/因果解释，缺一项不算观点。
+2. 要闻是窗口内新事实，关键数字、主体、时间明确，摘要以事实为主、最多一句判断，每条不超过两句。
+3. 《经济学人》：Leaders 和 By Invitation 默认观点；通讯只有含独立成论时才算观点（如 War Room 自主武器），否则只列配套资料；播客一律只列配套资料，不计篇数。
+4. FT：Opinion、Comment、Analysis、Lex、Editorial 默认观点；Markets、Economy、Technology、Companies、World、Business 栏目文章只有同时满足论点加机制才算观点，否则归入要闻。
+5. WSJ、Bloomberg、Reuters、MIT Technology Review 默认要闻，除非明显是分析评论且同时满足论点加机制。
+6. 一篇文章只计一次，按主导内容（超过一半）归入观点或要闻；同一事件在观点与要闻中出现时，观点讲机制和判断，要闻讲新增事实，无明显增量只保留一次。
+7. 跨期去重：对照上一期已发布简报，同一事件只有出现新的实质进展才可再次出现，并标明新进展；不得仅因时间、标题更新或补充细节而重复。
+
+## 五、内容与版式
+
+1. 结构：一、观点；二、要闻。标题后、观点前加一句“今日主线”，用浅色块呈现，串联当日最重要的 2-3 个观点或事件。
+2. 观点：Economist 与 FT 符合条件的尽量全量纳入，不设上限，不再从其他来源补充观点。每篇 2-3 句：核心论点、关键数据或机制、作者或机构判断；区分事实与作者判断。
+3. 要闻：只选 5-10 条最重要的合并事件，每条不超过两句，写清事实、关键数字、主要影响。同一事件多家报道合并为一条，列出全部来源和日期。要闻入选前 10 必须至少满足一条：(1) 改变宏观判断——硬数据或央行/财政政策决定，直接影响对增长、通胀或利率的判断；(2) 改变市场定价——股、债、汇、商品大幅波动或定价机制变化；(3) 改变政策/规则——已出台的法律、规则、制裁、关税、出口管制，不是拟议和表态；(4) 改变地缘/能源格局——战争、封锁、供应中断。单一公司事件一般不入选，除非带动整个市场或行业；“力争”“计划”等表态不算。不得以“数字大”“第一次”“金额创纪录”本身作为入选理由。
+4. 标题与摘要：准确简洁的中文标题，标题中不保留英文原标题。标题须信息密度充分，直接写明研究对象、核心结论与关键数据，不得用提问式或无意义表述，不得只写半句判断、留尾巴。文风克制、专业、实描、凝练：标题用读者能直接读懂的平实语言写明研究对象、核心结论与关键数据，不得只堆概念名称，不得使用生造术语、缩略语与行话，概念须在标题中说清（与智库动态栏目标题标准一致）。摘要开门见山，不得以文章、报告、作者认为等开头。来源与时间全部写北京时间，不加括号标注，不写“付费墙”“依据原刊摘要整理”“两篇围绕同一事件合并”“由观点移入要闻”等注释性话语。单个原文链接只写“原文链接”，不带数字；多个原文链接写“原文链接1；原文链接2”等，用全角分号分隔。“AI agent”译为“AI智能体”，绝不写“AI代理”。
+5. 文末注释：放在默认折叠的 `<details>` 中（无 open 属性），内含统计口径、分类、检索披露与剩余缺口；未入选的要闻候选列在文末注释中，不删除证据。
+
+## 六、产物、计数与交付
+
+1. 报告日期为运行当日的北京时间日期，文件名为 `news-brief-YYYYMMDD.html`。
+2. 计数：观点按合并后文章数，要闻按合并后事件数，播客与视频配套资料不计入。
+3. 推送提交信息：`发布全球经济政策简报 YYYY-MM-DD（合并版修订：X篇观点 · Y条要闻）`，X 与 Y 为当期最终合并计数。
+4. 发布三重核查（提交成功、机器人重建成功、Pages 可访问且计数一致）之外，本栏另须确认文末注释默认折叠。
+5. 三项核查全部通过后，最终消息严格只写两行：第一行当期 Pages 直接链接，第二行“本期X篇观点 · Y条要闻”，X 与 Y 为最终合并计数。
