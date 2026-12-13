@@ -35,6 +35,38 @@ a:hover{text-decoration:underline;}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
 
+
+/* 右侧目录 */
+#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
+font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
+border-radius:0;cursor:pointer;}
+body.toc-open #tocbtn{opacity:0;pointer-events:none;}
+#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
+border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
+transition:transform .18s ease;font-size:14px;line-height:1.5;}
+body.toc-open #toc{transform:none;}
+#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
+#toc ol{list-style:none;margin:0;padding:0;}
+#toc li{margin:0;}
+#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
+#toc a:active,#toc a.on{color:var(--accent);}
+#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
+padding:6px 8px;cursor:pointer;font-family:inherit;}
+@media (min-width:1120px){
+ body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
+ main{margin:24px 0 0;flex:0 0 auto;}
+ #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
+  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
+ #toc .close{display:none;}
+ #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
+ #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
+ #toc a.on{color:var(--accent);font-weight:700;}
+ #tocbtn{display:none;}
+}
+p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
+p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
+p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -183,6 +215,41 @@ footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-si
 <p>本期窗口为2026年12月7日07时至12月14日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，期刊以Crossref按ISSN检索与RSS目录页发现候选，入选条目逐条打开原始页面或出版社页核实作者、在线首发日期、卷期或编号、方法与关键数字。12月13日22时38分至12月14日07时的增量时段已单独复核，经济类31种刊物与综合医学类15种刊物均无该时段首次在线刊出的合格条目，NBER无新批次，IZA无12月编号，CEPR最新编号为22279号。Crossref在窗口前段多次返回429限流，部分刊物改用RSS、出版社官网列表与公开检索补查，覆盖完整性低于全量Crossref核查，JEEM、Lancet两刊与Journal of Health Economics风险最高。NBER工作论文单篇页只标注2026年12月，批次日期依据官方接口本周批次标记与每周一发布规则定为12月7日，精确时刻未核实。CEPR讨论稿日期以官网标注为准，只标日期未标时刻，RePEc列表滞后。IZA讨论稿最新编号只标注2026年11月，精确首发日无法核实，整批未收。出版社只标注日期未标注时刻的条目，北京时间可能落在标注日或次日，均已确认在窗口内。人口就业领域本期仅1条，AER、JOLE、Demography、AEJ Applied窗口内无新首发，JHR其余条目分属其他领域或触及性别专门排除。同一成果只归一个领域，跨领域候选已统一归属去重。选材按收紧标准执行，纯方法与计量识别、共识机制定量复述、对中国无参考意义的单一国家制度文化语境研究均未收录。</p>
 </details>
 <footer>本期共 23 条 · 2026年12月14日</footer>
+<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
 </main>
+<!--toc:start-->
+<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
+<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
+<script>
+(function(){
+ var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
+ var heads=[].slice.call(document.querySelectorAll('main section > h2'));
+ var links=[];
+ heads.forEach(function(h,i){
+   var id='s'+(i+1);
+   var sec=h.parentNode; sec.id=sec.id||id;
+   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
+   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
+   links.push({a:a,sec:sec});
+ });
+ function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
+ nav.querySelector('.close').addEventListener('click',close);
+ list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ nav.addEventListener('click',function(e){e.stopPropagation();});
+ if('IntersectionObserver' in window && links.length){
+   var io=new IntersectionObserver(function(es){
+     es.forEach(function(en){
+       if(!en.isIntersecting)return;
+       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
+     });
+   },{rootMargin:'-15% 0px -70% 0px'});
+   links.forEach(function(l){io.observe(l.sec);});
+ }
+})();
+</script>
+<!--toc:end-->
+
 </body>
 </html>
