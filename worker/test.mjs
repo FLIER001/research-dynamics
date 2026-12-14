@@ -34,6 +34,43 @@ test('回调拒绝伪造的 state', async () => {
   assert.equal((await call('GET', '/callback?code=1&state=bogus')).status, 400);
 });
 
+test('GitHub 授权成功后，回调地址带着可用的登录凭据', async () => {
+  const state = (await call('GET', `/login?return=${encodeURIComponent(`${SITE}/fav.html`)}`)).headers.get('Location').match(/state=([^&]+)/)[1];
+  const realFetch = globalThis.fetch;
+  const replies = [
+    ['https://github.com/login/oauth/access_token', { access_token: 'gh-token' }],
+    ['https://api.github.com/user', { id: 7, login: 'someone', avatar_url: 'https://a/v.png' }],
+  ];
+  globalThis.fetch = async (input) => {
+    const hit = replies.find(([u]) => String(input) === u);
+    assert.ok(hit, `unexpected request ${input}`);
+    return new Response(JSON.stringify(hit[1]));
+  };
+  try {
+    const r = await call('GET', `/callback?code=abc&state=${encodeURIComponent(state)}`);
+    assert.equal(r.status, 302);
+    const back = r.headers.get('Location');
+    assert.ok(back.startsWith(`${SITE}/fav.html#token=`), back);
+    assert.doesNotMatch(back, /object|Promise/);
+    const me = await call('GET', '/me', back.split('#token=')[1]);
+    assert.deepEqual(await me.json(), { login: 'someone', avatar: 'https://a/v.png' });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test('GitHub 换取登录信息失败时，回到收藏页并提示失败', async () => {
+  const state = (await call('GET', `/login?return=${encodeURIComponent(`${SITE}/fav.html`)}`)).headers.get('Location').match(/state=([^&]+)/)[1];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('{}');
+  try {
+    const r = await call('GET', `/callback?code=bad&state=${encodeURIComponent(state)}`);
+    assert.equal(r.headers.get('Location'), `${SITE}/fav.html?login=failed`);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
 test('未登录或令牌被篡改返回 401', async () => {
   assert.equal((await call('GET', '/me')).status, 401);
   assert.equal((await call('GET', '/me', `${await token(1)}x`)).status, 401);

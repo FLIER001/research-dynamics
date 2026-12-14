@@ -88,7 +88,7 @@ export default {
       const state = await unpack(env.SESSION_SECRET, url.searchParams.get('state'));
       if (typeof state !== 'string' || !state.startsWith(site)) return json({ error: 'bad state' }, 400);
       try {
-        const token = makeToken(env.SESSION_SECRET, await githubUser(url.searchParams.get('code'), env));
+        const token = await makeToken(env.SESSION_SECRET, await githubUser(url.searchParams.get('code'), env));
         return redirect(`${state}#token=${token}`);
       } catch {
         return redirect(`${env.SITE_URL}/fav.html?login=failed`);
