@@ -8,7 +8,9 @@
     + '.fav:hover,.fav[aria-pressed="true"]{color:#c9971c;}'
     + 'article.fav-hit{outline:2px solid #c9971c;outline-offset:6px;}'
     + '#favmsg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#161616;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;z-index:99;}'
-    + '.fav-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:14px;color:var(--sub);}'
+    + '.fav-bar{display:flex;justify-content:space-between;align-items:center;}'
+    + '.fav-head{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);}'
+    + '.fav-head .tab{font-size:12px;padding:2px 8px;}'
     + '.fav-rm{margin-top:2px;}';
   var file = location.pathname.split('/').pop();
 
@@ -47,10 +49,12 @@
   // 期页：给每条 article 加收藏按钮，编号与 search-index.json 的条目编号一致
   var arts = document.querySelectorAll('main article');
   var buttons = [];
-  if (arts.length && API) {
+  if (API) {
     var style = document.createElement('style');
     style.textContent = CSS;
     document.head.append(style);
+  }
+  if (arts.length && API) {
     var date = (document.body.textContent.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/) || []).slice(1);
     var cached = get(KEY.favs) || [];
     arts.forEach(function (el, i) {
@@ -123,7 +127,8 @@
   function show(items) {
     box.textContent = '';
     set(KEY.favs, items.map(function (x) { return x.id; }));
-    var head = document.createElement('div');
+    // 登录状态放在页面右上角，与“返回主页”同行
+    var head = document.createElement('span');
     head.className = 'fav-head';
     var who = document.createElement('span');
     head.append(who);
@@ -132,7 +137,13 @@
       localStorage.removeItem(KEY.favs);
       start();
     }));
-    box.append(head);
+    var bar = document.querySelector('p.back');
+    if (bar) {
+      bar.classList.add('fav-bar');
+      bar.append(head);
+    } else {
+      box.prepend(head);
+    }
     api('GET', '/me').then(function (me) { who.textContent = `已登录：${me.login}`; }).catch(function () {});
     var empty = document.createElement('p');
     empty.className = 'cnt';
@@ -162,6 +173,7 @@
   }
   function start() {
     box.textContent = '';
+    document.querySelectorAll('.fav-head').forEach(function (el) { el.remove(); });
     if (!get(KEY.token)) {
       box.append(button('用 GitHub 登录', login));
       if (/[?&]login=failed/.test(location.search)) say('登录没有完成，请重试');
