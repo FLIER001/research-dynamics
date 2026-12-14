@@ -73,6 +73,8 @@ export default {
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const json = (body, status = 200) => reply(body, status, cors);
+    // 密钥未配置时给出明确错误，否则签名步骤会抛出未捕获异常
+    if (!env.SESSION_SECRET) return json({ error: 'worker not configured: SESSION_SECRET missing' }, 500);
 
     if (url.pathname === '/login') {
       const back = url.searchParams.get('return');

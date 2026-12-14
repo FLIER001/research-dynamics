@@ -1,7 +1,7 @@
 // 收藏功能：期页里每条观点、要闻的标题右侧加收藏按钮；fav.html 显示收藏列表。
 // 登录与收藏记录由 Worker（worker/ 目录）保存，登录令牌存在浏览器 localStorage。
 (function () {
-  var API = ''; // Worker 部署后的地址，例如 https://research-dynamics-fav.你的子域.workers.dev；留空则不显示收藏功能
+  var API = 'https://research-dynamics-fav.flier.workers.dev'; // Worker 地址；留空则不显示收藏功能
   var KEY = { token: 'rd_token', favs: 'rd_favs', pending: 'rd_pending' };
   var SERIES = { 'news-brief': 'brief', 'research-dynamics': 'research', 'policy-watch': 'policy', 'academic-frontier': 'academic' };
   var CSS = '.fav{float:right;margin:0 0 0 8px;padding:0 2px;border:0;background:none;color:#b9a86f;font:inherit;font-size:19px;line-height:1.5;cursor:pointer;}'

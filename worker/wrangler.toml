@@ -10,4 +10,4 @@ GITHUB_CLIENT_ID = ""
 
 [[kv_namespaces]]
 binding = "FAVS"
-id = ""  # npx wrangler kv namespace create FAVS 后把输出的 id 填到这里
+id = "e995bd50ee99486d87cc0c28220bd03b"
