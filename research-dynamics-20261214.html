@@ -34,38 +34,6 @@ a:hover{text-decoration:underline;}
 .timeline .t{font-weight:700;margin-bottom:6px;}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
-
-/* 右侧目录 */
-#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
-font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
-border-radius:0;cursor:pointer;}
-body.toc-open #tocbtn{opacity:0;pointer-events:none;}
-#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
-border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
-transition:transform .18s ease;font-size:14px;line-height:1.5;}
-body.toc-open #toc{transform:none;}
-#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
-#toc ol{list-style:none;margin:0;padding:0;}
-#toc li{margin:0;}
-#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
-#toc a:active,#toc a.on{color:var(--accent);}
-#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
-padding:6px 8px;cursor:pointer;font-family:inherit;}
-@media (min-width:1120px){
- body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
- main{margin:24px 0 0;flex:0 0 auto;}
- #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
-  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
- #toc .close{display:none;}
- #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
- #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
- #toc a.on{color:var(--accent);font-weight:700;}
- #tocbtn{display:none;}
-}
-p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
-p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
-p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -134,12 +102,7 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>四、产业与技术</h2>
 <article>
-<h3><span class="entry-no">11. </span>政治压力使被视为反对者的匈牙利研究者年发文量减少18%，前10%高被引期刊发文下降59%，合作者数量下降25%</h3>
-<p class="src"><span class="lab">来源：</span>CEPR，Luc Paluskiewicz、Raphaël Wargon，《The illiberal penalty: What political pressure does to science》，2026 年 12 月 11 日（北京时间 08:00），VoxEU 研究专栏，基于作者 2026 年工作论文。 <a href="https://cepr.org/voxeu/columns/illiberal-penalty-what-political-pressure-does-science" rel="noopener">https://cepr.org/voxeu/columns/illiberal-penalty-what-political-pressure-does-science</a></p>
-<p class="abs"><span class="lab">摘要：</span>政治压力未必使论文总量崩塌，而是使研究转向国内议题、降低质量并削弱国际联系。研究以2010年匈牙利政府更替后学术自由下降为对象，将克罗地亚、匈牙利和斯洛文尼亚全国研究数据库与OpenAlex国际书目数据结合，原始数据库覆盖10万多名研究者和400多万篇出版物。研究按2010年前可识别的政治立场比较匈牙利研究者，并与克罗地亚、斯洛文尼亚可比研究者对照。被视为政府反对者的研究者年发文量比相似的匈牙利研究者低18%，在被引量前10%期刊上的发文下降59%，政府支持者没有同等损失。机制上资金限制不能完全解释损失，公立和私立机构惩罚相近，2010年前获得欧洲资金也不能提供保护。被视为反对者的研究者合作者数量下降25%，新合作关系减少近29%，密切合作者的产出和网络随之收缩。受冲击研究者更可能离开匈牙利，尤其原有学术记录较强者。多语言自然语言处理显示，原本研究敏感议题者在匈牙利语出版物中逐渐回避相关议题，英文出版物中没有同等变化，显示面向国内受众的自我审查。总体上2010至2020年匈牙利研究者年发文量比克罗地亚和斯洛文尼亚可比研究者高约13%，增量几乎全部来自匈牙利语出版物，到样本期末在被引量前5%期刊发文下降约60%，国际合作发文下降超过25%。局限是匈牙利单一国家案例，政治立场为依据机构、公民社会参与和研究议题推断的感知分类。</p>
-</article>
-<article>
-<h3><span class="entry-no">12. </span>美国行业收入最高十分位企业的软件包含近三分之一被利用漏洞，大企业漏洞产品数量为其他企业的3至4倍</h3>
+<h3><span class="entry-no">11. </span>美国行业收入最高十分位企业的软件包含近三分之一被利用漏洞，大企业漏洞产品数量为其他企业的3至4倍</h3>
 <p class="src"><span class="lab">来源：</span>CEPR，Teyyub Mutallimov、Tyler Moore、Neil Gandal，《Dominant Firms and Systemic Cyber Risk: An Empirical Study》，2026 年 12 月 13 日，CEPR Discussion Paper 22279。 <a href="https://cepr.org/publications/dp22279" rel="noopener">https://cepr.org/publications/dp22279</a></p>
 <p class="abs"><span class="lab">摘要：</span>集中行业的主要网络风险并非主导企业忽视防御，而是庞大软件安装规模带来的暴露面。研究把2018年和2022年美国企业收入、已安装信息技术产品及相关漏洞数据连接，数据来自Spiceworks Ziff Davis Company Intelligence Database。以企业安全产品覆盖美国国家标准与技术研究院网络安全框架五项功能中的几项衡量安全广度，五项为识别、保护、检测、响应和恢复。按四位NAICS行业比较且不控制已安装软件数量时，市场份额高30个百分点企业平均多覆盖1.68项框架功能。大企业运行软件中漏洞软件占比更低，但软件总量大得多，漏洞产品数量仍为其他企业3至4倍，每个行业收入最高十分位企业所安装软件包含近三分之一全部被利用漏洞。作者据此提出企业层面系统性网络风险概念，即风险集中于少数企业的安装规模，单家企业的软件暴露可成为行业层面的共同脆弱点。政策含义是监管与保险定价若只看防御投入和漏洞占比，会低估主导企业的绝对暴露，评估应同时计入漏洞产品数量和软件存量规模。官方摘要未披露企业样本量、行业数量和漏洞精确计数口径，上述数字为摘要披露的估计，引用时须保留这一限定。</p>
 </article>
@@ -147,7 +110,7 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>五、人口就业</h2>
 <article>
-<h3><span class="entry-no">13. </span>私立教育占55个低收入和中低收入国家注册私营部门就业的5.9%，世界银行企业调查应将其纳入，单国增访120所学校约需2.9万至7.2万美元</h3>
+<h3><span class="entry-no">12. </span>私立教育占55个低收入和中低收入国家注册私营部门就业的5.9%，世界银行企业调查应将其纳入，单国增访120所学校约需2.9万至7.2万美元</h3>
 <p class="src"><span class="lab">来源：</span>Center for Global Development，Lee Crawfurd，《Private Schools Should Be in the Enterprise Surveys》，2026 年 12 月 11 日，研究博客。 <a href="https://www.cgdev.org/blog/private-schools-should-be-enterprise-surveys" rel="noopener">https://www.cgdev.org/blog/private-schools-should-be-enterprise-surveys</a></p>
 <p class="abs"><span class="lab">摘要：</span>私立教育是低收入和中低收入国家注册私营部门的第五大雇主，却基本不在世界银行企业调查的抽样范围内。世界银行自2006年以来在173个经济体开展431次企业调查，访谈企业超过27万家，询问停电、融资等经营障碍。作者汇总55个低收入和中低收入国家各国2012至2025年间最近一期劳动力调查数据，数据来自ILOSTAT，私立教育占注册私营部门就业5.9%，在31个国家雇佣人数超过建筑业，口径包括私立大学、课外辅导机构和学校，宽于私立学校。巴基斯坦城市地区55%小学生在非政府学校，印度城市地区49%小学适龄儿童就读私立非资助学校。政府学校普查统计学生教师，不能替代企业调查对信贷、税收、许可和停电等经营约束的测量。唯一例外是2012年老挝企业调查，50所学校与221家其他服务企业可比较，学校有银行账户和贷款比例分别为84%和28%，其他服务企业79%和30%，但18%学校把融资列为主要障碍，高于其他服务企业8%，只有14%学校有经审计账目，明显低于其他服务企业36%，学校最常指出的最大障碍是缺乏受过教育劳动者。建议增访120所私立学校，按每家企业240至596美元成本估算单国约2.9万至7.2万美元，十国约50万美元。局限是跨国就业汇总使用各国不同年份最近一期劳动力调查，老挝证据为2012年单国样本不能直接外推。</p>
 </article>
@@ -155,12 +118,12 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>六、医疗健康</h2>
 <article>
-<h3><span class="entry-no">14. </span>高收入国家人均政府卫生支出2814美元为低收入国家9美元的300多倍，全民健康覆盖服务指数2015年后明显放缓</h3>
+<h3><span class="entry-no">13. </span>高收入国家人均政府卫生支出2814美元为低收入国家9美元的300多倍，全民健康覆盖服务指数2015年后明显放缓</h3>
 <p class="src"><span class="lab">来源：</span>世界卫生组织，《State of health financing globally 2026. Divergence in health financing: UHC in the balance. Executive summary》，2026 年 12 月 11 日（北京时间 16:00），研究报告执行摘要，技术文件 9 页。 <a href="https://www.who.int/publications/m/item/state-of-health-financing-globally-2026---executive-summary" rel="noopener">https://www.who.int/publications/m/item/state-of-health-financing-globally-2026---executive-summary</a></p>
 <p class="abs"><span class="lab">摘要：</span>全球全民健康覆盖进展自2015年后明显放缓，低收入与高收入国家之间公共卫生融资基础的差距持续扩大。全球全民健康覆盖服务覆盖指数由2010年的63升至2023年的71，满分100，因自付卫生支出陷入财务困境的人口占比由2010年的30%降至2022年的26%。但2023年低收入国家平均服务覆盖得分47分，远低于高收入国家的85分，2022年低收入和中低收入国家财务困境发生率分别为35%和32%，为高收入国家10%的三倍多。融资分化是核心机制，2010至2024年高收入国家人均国内公共卫生支出由约2140美元升至2814美元，低收入国家基本停滞于8至9美元，2024年前者为后者的300多倍，而人均GDP差距仅约60倍。低收入国家经济增长未转化为政府收入，卫生支出占政府支出比重停滞在约6%，2024年偿债支出升至政府支出的9%以上，低收入和中低收入国家政府偿债额平均约为卫生支出的1.4倍。2024年低收入国家自付支出约占卫生总支出的42%，外部卫生支出平均约为国内公共支出的1.5倍。OECD估计2024至2026年健康与人口服务官方发展援助下降29%至46%且近期无反弹。113个受调查国家中仅70个将福利包与资源配置决策挂钩，低收入国家平均逾四分之一已批准卫生预算未支出。报告结论是扩大公共融资须同时改善收入动员、保持卫生预算优先序并管理债务压力，外部援助退出节奏应与各国财政现实相匹配。</p>
 </article>
 <article>
-<h3><span class="entry-no">15. </span>谷歌糖尿病视网膜病变人工智能十年完成逾100万次筛查，覆盖印度泰国澳大利亚数百家诊所，合作方目标十年免费筛查逾600万人次</h3>
+<h3><span class="entry-no">14. </span>谷歌糖尿病视网膜病变人工智能十年完成逾100万次筛查，覆盖印度泰国澳大利亚数百家诊所，合作方目标十年免费筛查逾600万人次</h3>
 <p class="src"><span class="lab">来源：</span>Google Research，Yossi Matias，《10 years: From a landmark paper to one million AI eye screenings》，2026 年 12 月 12 日（北京时间 01:00），研究博客，十年部署回顾。 <a href="https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/" rel="noopener">https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/</a></p>
 <p class="abs"><span class="lab">摘要：</span>糖尿病视网膜病变人工智能筛查十年完成逾100万次，临床价值取决于本地伙伴、本地验证、工作流与信任。全球逾4亿糖尿病患者面临糖尿病视网膜病变致盲风险。Google Research 2016年在JAMA发表的研究用逾12.8万张由54名眼科医生分级的视网膜图像训练卷积神经网络，并在两组近1.2万张图像上验证，识别可转诊糖尿病视网膜病变的准确性与眼科医生相当。十年后，获授权的第三方合作方已在印度、泰国和澳大利亚数百家诊所完成逾100万次人工智能筛查，护士拍摄眼底照片后模型即时标记病变迹象，患者可在就诊当次转诊专科。印度Forus Health和Aravind眼科医院旗下Aurolab、泰国Perceptra已取得当地监管批准，澳大利亚Lions Eye Institute在治疗用品管理局授权处方者路径下使用，合作方共同目标为十年提供逾600万次免费筛查。证据包括印度3000名患者研究、泰国近8000名患者前瞻研究和3万名患者实施研究。泰国模型已进入140多家医院的全国筛查项目，2022年观察显示护士约30分钟筛查20名患者。印度Aravind网络把指尖血糖检测和远程眼科会诊嵌入农村视觉中心，规模达100多家医院和农村视觉中心每日约1000次筛查。局限在于100万次为谷歌自述，未给分国别数量、转诊结果和避免失明人数，筛查量不等于健康结局改善，本条为十年部署回顾而非新突破。</p>
 </article>
@@ -168,7 +131,7 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>七、国际贸易</h2>
 <article>
-<h3><span class="entry-no">16. </span>WTO货物贸易晴雨表升至103.2且六个分项全部高于趋势，集装箱航运104.0和电子元件103.3居前，2026年全球货物贸易量预计增长3.9%</h3>
+<h3><span class="entry-no">15. </span>WTO货物贸易晴雨表升至103.2且六个分项全部高于趋势，集装箱航运104.0和电子元件103.3居前，2026年全球货物贸易量预计增长3.9%</h3>
 <p class="src"><span class="lab">来源：</span>世界贸易组织秘书处，《Barometer signals resilient goods trade through the end of 2026》，2026 年 12 月 11 日，数据产品，货物贸易晴雨表 2026 年 12 月读数。 <a href="https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm" rel="noopener">https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm</a></p>
 <p class="abs"><span class="lab">摘要：</span>世界货物贸易量增长势头将延续至2026年第四季度，中东冲突的负面影响被人工智能产品贸易增长所抵消。货物贸易晴雨表是衡量世界货物贸易相对近期趋势走向的复合领先指标，读数高于100表示贸易量高于趋势，低于100表示低于趋势或即将低于趋势。最新读数为103.2，明显高于100的基准线，也略高于2026年第二季度货物贸易量指数的103.0。六个分项指数全部高于趋势，集装箱航运指数104.0最强，过去三个月大幅上升。电子元件指数103.3，反映人工智能相关产品需求上升，但WTO指出先进芯片处理能力近年大幅提高，该指数可能低估人工智能产品对世界贸易量增长的贡献。预测力较强的新出口订单指数103.1，仍明显高于趋势，但自7月以来有所降温，可能预示未来数月增长放缓。航空货运、汽车产品和原材料指数分别为102.6、102.5和102.2，均温和高于趋势。WTO秘书处2026年10月8日全球贸易展望与统计预计2026年世界货物贸易量增长3.9%。2026年第二季度贸易量同比增长3.8%，高于第一季度的3.1%，尽管环比增长放缓，第一季度同比偏低主要因2025年第一季度进口商为赶在预期关税上调前提前采购形成高基数，中东冲突对第二季度贸易增长的拖累最重，两个季度均受人工智能产品全球需求激增提振。本条为指标更新而非研究报告，读数是相对趋势的领先信号，不能读作贸易量增速本身。</p>
 </article>
@@ -176,48 +139,12 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>八、国际治理与地缘经济</h2>
 <article>
-<h3><span class="entry-no">17. </span>欧洲北约成员2025年实际防务支出较2014年高约60%，装备支出接近三倍，平均兵力却减少约一成，增兵主要出现在与俄罗斯接壤的六国</h3>
+<h3><span class="entry-no">16. </span>欧洲北约成员2025年实际防务支出较2014年高约60%，装备支出接近三倍，平均兵力却减少约一成，增兵主要出现在与俄罗斯接壤的六国</h3>
 <p class="src"><span class="lab">来源：</span>Bruegel，Jordan Becker、Francis X. Murphy、Ryan Van Wie，《What has Europe's post-2014 defence spending increase bought?》，2026 年 12 月 11 日，分析文章。 <a href="https://www.bruegel.org/analysis/what-has-europes-post-2014-defence-spending-increase-bought" rel="noopener">https://www.bruegel.org/analysis/what-has-europes-post-2014-defence-spending-increase-bought</a></p>
 <p class="abs"><span class="lab">摘要：</span>截至2025年，更多防务支出只为与俄罗斯接壤的北约国家买来更多兵力，装备增幅在各地都有限。研究对象为29个欧洲北约成员国，2008至2025年，装甲车辆与空中力量样本为28国，支出以2015年不变价美元计。数据来自北约人员数字和Souva 2023年Material Military Power数据更新版，空中力量按战斗机代际加权。威胁地理部分用双重差分比较与俄罗斯接壤六国与其余23国2014年前后的兵力变化，并控制人员支出与GDP。2025年平均欧洲北约成员实际防务支出较2014年高约60%，装备支出接近三倍，兵力约少10%，装甲车辆约多15%，质量加权空中力量约高14%。实际支出2022年仍不高于2014年，此后三年上升约60%。2014至2025年与俄接壤六国平均兵力由约2.84万人升至约4.09万人，其余23国由约8.28万人降至约7.02万人。相对其余盟国，接壤国2014年后多增约2.18万兵力，控制人员支出与GDP后差距约1.07万人，仍在10%水平显著，逐年估计因接壤国仅六国而不精确。作者提出三点解释，单位成本升幅远超通胀，预算还支付行动与维护，远离俄罗斯的政府扩军激励较弱。局限包括采购交付滞后、2025年兵力为北约估计值、计数不测战斗效能。作者建议北约公开非保密产出指标，以一体化防务市场与共同采购抑制单位成本，并按地理差异分工。</p>
 </article>
 </section>
-<footer>本期共 17 条 · 2026年12月14日</footer>
-<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
+<footer>本期共 16 条 · 2026年12月14日</footer>
 </main>
-<!--toc:start-->
-<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
-<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
-<script>
-(function(){
- var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
- var heads=[].slice.call(document.querySelectorAll('main section > h2'));
- var links=[];
- heads.forEach(function(h,i){
-   var id='s'+(i+1);
-   var sec=h.parentNode; sec.id=sec.id||id;
-   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
-   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
-   links.push({a:a,sec:sec});
- });
- function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
- btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
- nav.querySelector('.close').addEventListener('click',close);
- list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- nav.addEventListener('click',function(e){e.stopPropagation();});
- if('IntersectionObserver' in window && links.length){
-   var io=new IntersectionObserver(function(es){
-     es.forEach(function(en){
-       if(!en.isIntersecting)return;
-       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
-     });
-   },{rootMargin:'-15% 0px -70% 0px'});
-   links.forEach(function(l){io.observe(l.sec);});
- }
-})();
-</script>
-<!--toc:end-->
-
-<!--fav:start--><script src="fav.js"></script><!--fav:end-->
 </body>
 </html>
