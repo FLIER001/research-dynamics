@@ -9,6 +9,9 @@ main{max-width:720px;margin:0 auto;background:var(--paper);padding:28px 18px 44p
 box-shadow:0 0 0 1px rgba(0,0,0,.04);}
 .mast{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:6px;}
 h1{font-size:23px;line-height:1.4;margin:0 0 8px;font-weight:700;letter-spacing:.5px;text-align:center;}
+.favlink{margin:-4px 0 10px;text-align:right;font-size:14px;}
+.favlink a{color:var(--sub);text-decoration:none;}
+.favlink a:hover{color:var(--accent);}
 .date{font-size:14px;color:var(--sub);text-align:center;letter-spacing:1px;}
 section{margin-top:26px;}
 h2{font-size:19px;line-height:1.5;font-weight:700;margin:0 0 14px;padding-left:11px;

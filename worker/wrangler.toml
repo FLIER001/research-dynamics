@@ -1,0 +1,13 @@
+name = "research-dynamics-fav"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# 允许回跳的站点地址，改站点时同步修改
+SITE_URL = "https://flier001.github.io/research-dynamics"
+# GitHub OAuth 应用的 Client ID（公开信息）；Client Secret 与 SESSION_SECRET 用 wrangler secret put 设置
+GITHUB_CLIENT_ID = ""
+
+[[kv_namespaces]]
+binding = "FAVS"
+id = ""  # npx wrangler kv namespace create FAVS 后把输出的 id 填到这里

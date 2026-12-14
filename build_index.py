@@ -291,7 +291,7 @@ def sources_html(key):
 
 
 def build_home(items):
-    parts = ["<h1>研究动态</h1>", SEARCH_BOX]
+    parts = ["<h1>研究动态</h1>", '<p class="favlink"><a href="fav.html">我的收藏</a></p>', SEARCH_BOX]
     for key, name, _ in SERIES:
         own = [x for x in items if x["series"] == key]
         ms = months_of(own)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""给栏目期页加右侧导航目录（桌面右栏、窄屏右侧抽屉）与页脚返回主页链接。
+"""给栏目期页加右侧导航目录（桌面右栏、窄屏右侧抽屉）、页脚返回主页链接与收藏脚本 fav.js。
 用法：python3 归档/脚本/add_toc.py <html...>  不带参数则处理根目录全部期页。
 可重复执行：已注入的页面不会重复注入。
 """
@@ -89,8 +89,10 @@ MARK = """<!--toc:start-->
 
 HOME = """<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->"""
 
+FAV = '<!--fav:start--><script src="fav.js"></script><!--fav:end-->'
 
-def inject(path):
+
+def inject_toc(path):
     s = io.open(path, encoding='utf-8').read()
     if '</style>' not in s or '</body>' not in s:
         return 'bad'
@@ -115,6 +117,17 @@ def inject(path):
     s = s.replace('</main>', HOME + '\n</main>', 1)
     io.open(path, 'w', encoding='utf-8').write(s)
     return 'ok'
+
+
+def inject(path):
+    """先注入目录，再挂上收藏脚本（fav.html 以外的页面只在这里挂）。"""
+    state = inject_toc(path)
+    if state == 'bad':
+        return state
+    s = io.open(path, encoding='utf-8').read()
+    if '<!--fav:start-->' not in s:
+        io.open(path, 'w', encoding='utf-8').write(s.replace('</body>', FAV + '\n</body>', 1))
+    return state
 
 
 def main():
