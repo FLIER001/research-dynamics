@@ -35,38 +35,6 @@ a:hover{text-decoration:underline;}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
 
-
-/* 右侧目录 */
-#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
-font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
-border-radius:0;cursor:pointer;}
-body.toc-open #tocbtn{opacity:0;pointer-events:none;}
-#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
-border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
-transition:transform .18s ease;font-size:14px;line-height:1.5;}
-body.toc-open #toc{transform:none;}
-#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
-#toc ol{list-style:none;margin:0;padding:0;}
-#toc li{margin:0;}
-#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
-#toc a:active,#toc a.on{color:var(--accent);}
-#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
-padding:6px 8px;cursor:pointer;font-family:inherit;}
-@media (min-width:1120px){
- body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
- main{margin:24px 0 0;flex:0 0 auto;}
- #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
-  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
- #toc .close{display:none;}
- #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
- #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
- #toc a.on{color:var(--accent);font-weight:700;}
- #tocbtn{display:none;}
-}
-p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
-p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
-p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -154,41 +122,21 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <p class="src"><span class="lab">来源：</span>《阿奇霉素预防霍乱患者儿童接触者感染》，Akter A、Rao S R、Bhuiyan M T R、Chac D 等，《新英格兰医学杂志（NEJM）》，2026 年 12 月 9 日在线首发。 <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa2600885" rel="noopener">https://www.nejm.org/doi/full/10.1056/NEJMoa2600885</a></p>
 <p class="abs"><span class="lab">摘要：</span>暴露后单剂预防可把儿童家庭接触者的短期感染风险压低约六成，耐药信号在6个月时消退。试验在孟加拉国达卡开展，为双盲、家庭随机、安慰剂对照设计，纳入402户、627名1至15岁儿童家庭接触者，干预为单剂阿奇霉素20毫克每公斤体重，最高1克。7天内培养确诊感染率为8.6%对21.4%，风险比0.41，95%置信区间0.25至0.68。基线培养阴性者新发感染率为0.4%对11.0%，风险比0.03。未出现阿奇霉素耐药霍乱感染，第4天粪便大环内酯耐药基因增加，6个月时组间无实质差异。适用边界为儿童家庭接触者与7天感染结局，暴发处置中需同步做耐药监测，成人接触者与更长随访的效应原文未给出具体数值。</p>
 </article>
-<article>
-<h3><span class="entry-no">14. </span>结核病暴露接触者近即时血液检测无一达到75%敏感度与75%特异度双标准，并联检测敏感度76%且特异度59%</h3>
-<p class="src"><span class="lab">来源：</span>《高负担环境中近即时血液检测预测暴露接触者新发结核病的准确性与临床效用》，Abdulgader S M、Chiwaya A M、Banuls M、Ssengooba W 等，《自然·医学（Nature Medicine）》，2026 年 12 月 11 日在线首发。 <a href="https://www.nature.com/articles/s41591-026-04766-z" rel="noopener">https://www.nature.com/articles/s41591-026-04766-z</a></p>
-<p class="abs"><span class="lab">摘要：</span>预防性治疗分配不能依赖单一近即时血液检测达标，宿主反应检测的预期需要下调。队列在莫桑比克、南非、乌干达前瞻性招募3031名结核病暴露接触者，随访12个月出现66例微生物学确诊新发结核病，指尖血Xpert MTB Host Response、血红蛋白与C反应蛋白在基线与第6个月检测。无单一检测同时达到世界卫生组织最低敏感度与特异度75%标准。特异度固定75%时，敏感度分别为61%、37%、41%。敏感度固定75%时，Xpert MTB Host Response特异度55%，血红蛋白25%。Xpert MTB Host Response与C反应蛋白并联的敏感度为76%，特异度59%，在愿意治疗人数20至50时临床净获益最好。边界在于高负担环境暴露接触者，低发病率人群的阳性预测值原文未给出具体数值。</p>
-</article>
-<article>
-<h3><span class="entry-no">15. </span>70份转移性乳腺癌试验知情同意书仅2份披露低获益概率，46份停留在模板化表述</h3>
-<p class="src"><span class="lab">来源：</span>《癌症药物试验中的虚假希望，知情同意书如何让患者蒙在鼓里》，Menikoff J、Doshi P，《英国医学杂志（BMJ）》2026年第395卷，2026 年 12 月 9 日在线首发。 <a href="https://www.bmj.com/content/395/bmj-2026-101611" rel="noopener">https://www.bmj.com/content/395/bmj-2026-101611</a></p>
-<p class="abs"><span class="lab">摘要：</span>知情同意的披露标准需要写入获益概率，模板化表述系统性高估受试者的预期。审查样本为70份转移性乳腺癌国际试验知情同意书，其中36份为经英国信息公开申请取得的企业资助试验，34份为公开可得、主要由美国政府资助的试验。仅2份披露获益可能性低的具体信息，46份只有模板化表述，企业组27份、公开组19份为模板表述。背景参数显示，128项2017至2021年登记结果的实验性抗癌药试验生存获益为1.2个月，170种2000至2022年获批抗癌疗法总生存期增加2.9个月。政策含义为同意书应写入多数试验不成功、成功时获益多为数周至数月的概率信息。边界为单一癌种同意书样本，披露框架可迁移到其他低成功率试验领域。</p>
-</article>
 </section>
 <section>
 <h2>七、气候变化与公共卫生</h2>
 <article>
-<h3><span class="entry-no">16. </span>全球登革热报告病例年均增长9.0%，1990年以来增至33.9倍</h3>
+<h3><span class="entry-no">14. </span>全球登革热报告病例年均增长9.0%，1990年以来增至33.9倍</h3>
 <p class="src"><span class="lab">来源：</span>《1990年以来全球登革热的快速增长与强化》，Lim A、Joshi K、Lakshminarayanan P、Susong K M 等，《自然（Nature）》，2026 年 12 月 9 日在线首发。 <a href="https://www.nature.com/articles/s41586-026-11419-1" rel="noopener">https://www.nature.com/articles/s41586-026-11419-1</a></p>
 <p class="abs"><span class="lab">摘要：</span>全球登革热报告病例年均增长9.0%，1990至2024年增至33.9倍，增速高出此前全球估计约60%。143个国家1990至2024年月度报告病例经OpenDengue数据库扩充、贝叶斯插补与年度总量时间分解重建，累计报告病例7400万例，其中1070万例未进入世界卫生组织数字化数据库。撒哈拉以南非洲年均增长24.4%，欧洲、中东与北非增长19.0%，南亚增长15.3%，东亚与东南亚增长4.4%。首次报告后每多一年，增速低1.1个百分点，呈现新发地区快速上升、地方性流行后放缓的轨迹。估计对象为报告病例，低于真实感染规模，监测改善也会推高表观增速。疫苗与沃尔巴克氏体媒介控制资源配置、世卫组织2030年负担削减25%目标的基线，均需按新发地区更快增速重新校准。</p>
 </article>
 <article>
-<h3><span class="entry-no">17. </span>全球5亿人居住在洪水频率上升而单站监测漏检的流域</h3>
+<h3><span class="entry-no">15. </span>全球5亿人居住在洪水频率上升而单站监测漏检的流域</h3>
 <p class="src"><span class="lab">来源：</span>《全球河流洪水的强劲而隐蔽变化》，Shen C、Ji H、Martinez J、Pan M、Lawson K，《美国国家科学院院刊（PNAS）》第123卷第51期，2026 年 12 月 7 日在线首发。 <a href="https://doi.org/10.1073/pnas.2627100123" rel="noopener">https://doi.org/10.1073/pnas.2627100123</a></p>
 <p class="abs"><span class="lab">摘要：</span>单站水文站记录只能检出约一半流域尺度的洪水频率上升趋势，洪水悖论主要是检测问题。全球41683个流域用四成员物理约束机器学习水文模型集成计算洪水密度，模型以数千个水文站验证。洪水频率在西伯利亚、南亚与东南亚、北美东部和西非上升，在刚果盆地、南美西部和北美西南部下降。单个水文站复现流域上升趋势的中位检出概率为48%，99.97百分位极端阈值下降至21%。洪水密度上升地区居住8.5亿人，其中5.0亿人位于典型水文站会漏检趋势的隐蔽风险区。防洪适应与洪水保险定价若继续依赖单站趋势，会系统性低估近六成受影响人口所在流域的风险变化，流域网络尺度评估应成为危害图的默认口径。</p>
 </article>
 <article>
-<h3><span class="entry-no">18. </span>罗斯冰架海洋临界点为升温4.1摄氏度，菲尔希纳龙尼冰架为5.5摄氏度</h3>
-<p class="src"><span class="lab">来源：</span>《限制全球变暖可避免南极两大冰架的临界点》，Naughten K A、Mitcham T、Jin J、Smith R S 等，《自然·气候变化（Nature Climate Change）》，2026 年 12 月 11 日在线首发。 <a href="https://doi.org/10.1038/s41558-026-02809-4" rel="noopener">https://doi.org/10.1038/s41558-026-02809-4</a></p>
-<p class="abs"><span class="lab">摘要：</span>南极罗斯冰架下冷水腔转入暖水状态的全球升温阈值为4.1摄氏度，菲尔希纳龙尼冰架为5.5摄氏度，两者不确定范围均为正负1.3摄氏度。英国地球系统模型含完全耦合南极冰盖，53条升温、零排放与负排放降温轨迹合计模拟15000年以上，罗斯腔临界事件10例、菲尔希纳龙尼腔13例。两冰架流域合计持有24.5米海平面当量冰量，临界后底部融化使南极总底部质量损失翻倍。腔体恢复需全球温度降至临界点以下1.2至2.3摄氏度，并持续负排放数百年，接地线退缩不随腔体恢复而逆转。阈值来自单一模型且含盐度偏差校正，2摄氏度以内升温下两腔保持冷水状态的判断适用范围限于该模型。</p>
-</article>
-<article>
-<h3><span class="entry-no">19. </span>全球海平面每上升1厘米，环礁安全土地损失约1%</h3>
-<p class="src"><span class="lab">来源：</span>《海平面上升半米时半数环礁土地因波浪驱动洪水变得不安全》，Möller T、Storlazzi C D、Kulp S、Martyr R 等，《美国国家科学院院刊（PNAS）》第123卷第50期，2026 年 12 月 7 日在线首发。 <a href="https://doi.org/10.1073/pnas.2600851123" rel="noopener">https://doi.org/10.1073/pnas.2600851123</a></p>
-<p class="abs"><span class="lab">摘要：</span>全球平均海平面每上升1厘米，环礁当前安全土地损失约1%，该线性关系持续至约半数安全土地丧失。12个小岛屿发展中国家162个环礁结合区域海平面上升预估、波浪爬高元过程模型与海岸数字高程模型，区分永久淹没、慢性波浪洪水与极端海平面下偶发波浪洪水三类暴露。波浪驱动洪水暴露增速为永久淹没暴露的两倍以上。至2100年，当前政策排放情景SSP2-4.5下安全土地损失45%，巴黎协定一致的极低排放情景SSP1-1.9下损失35%，基准期为1995至2014年。只按平均海平面淹没评估环礁可居住性会低估暴露增速一倍以上，适应规划需把波浪洪水纳入土地安全口径。</p>
-</article>
-<article>
-<h3><span class="entry-no">20. </span>人工智能数据中心燃气电厂氮氧化物排放为许可预期约19倍</h3>
+<h3><span class="entry-no">16. </span>人工智能数据中心燃气电厂氮氧化物排放为许可预期约19倍</h3>
 <p class="src"><span class="lab">来源：</span>《从太空量化人工智能数据中心氮氧化物排放》，Gauld K D、Varon D J、Balasus N、Cusworth D H，《美国国家科学院院刊（PNAS）》第123卷第51期，2026 年 12 月 8 日在线首发。 <a href="https://doi.org/10.1073/pnas.2629795123" rel="noopener">https://doi.org/10.1073/pnas.2629795123</a></p>
 <p class="abs"><span class="lab">摘要：</span>美国密西西比州一座人工智能数据中心配套燃气电厂的氮氧化物排放约为许可预期的19倍，卫星观测可检出地面许可口径漏掉的量级。静止轨道TEMPO仪器观测2025年8月至2026年8月二氧化氮柱浓度，以美国电厂连续排放监测数据校准反演源强。2025年12月首次检出排放530千克每小时，正负220千克，2026年2月后平均870千克每小时，正负165千克。2026年3月许可按41台机组最佳可用控制技术预期约47千克每小时，该水平低于此方法的检出能力。证据来自单一设施，跨地区外溢在于数据中心就地燃气发电扩张时，许可预期与实际排放的差距可用卫星独立核查，监管抽查可按卫星源强排序。</p>
 </article>
@@ -196,60 +144,20 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>八、教育</h2>
 <article>
-<h3><span class="entry-no">21. </span>中学奖学金使加纳青年毕业率从45%升至73%，15年后收入高11%</h3>
+<h3><span class="entry-no">17. </span>中学奖学金使加纳青年毕业率从45%升至73%，15年后收入高11%</h3>
 <p class="src"><span class="lab">来源：</span>《中学补贴对技能、教育与劳动力市场结果的影响，加纳的实验证据》，Duflo E、Dupas P、Kremer M，《经济学季刊（QJE）》，2026 年 12 月 11 日在线首发。 <a href="https://doi.org/10.1093/qje/qjag063" rel="noopener">https://doi.org/10.1093/qje/qjag063</a></p>
 <p class="abs"><span class="lab">摘要：</span>中学学费补贴的长期回报来自随机分配与15年追踪。2008年约2000名已达中学入学资格、因费用无法入学的加纳青年中，三分之一随机获得奖学金。获奖者中学毕业概率从45%升至73%，受教育年限增加1.3年，知识与技能测验成绩同步改善，进入高等教育概率从18%升至25%。劳动力市场进入较慢，原因在于中学毕业生反复申请高等教育。至2023年参与率已处高位，获奖者更可能从事工资工作，公共部门就业占比为12.6%，对照组为8.7%，总体收入高11%。折算的教育回报与对照组多读一年书的普通最小二乘估计10%接近，实验估计噪声更大。高等教育与公共部门就业效应在女性中更大，生活满意度方向男女相反。结论适用于学费构成入学硬约束的低收入环境，补贴金额与成本收益比原文摘要未给出具体值。</p>
 </article>
 <article>
-<h3><span class="entry-no">22. </span>学院资本拨款使学位完成率相对提高14.5%，离校两年后持续就业提高4%</h3>
+<h3><span class="entry-no">18. </span>学院资本拨款使学位完成率相对提高14.5%，离校两年后持续就业提高4%</h3>
 <p class="src"><span class="lab">来源：</span>《学院资本拨款的教育与劳动市场效应》，Gibbons S、Hupkau C、McNally S、Overman H G，《人力资源杂志（JHR）》，2026 年 12 月 11 日在线首发。 <a href="https://doi.org/10.3368/jhr.0623-12946r4" rel="noopener">https://doi.org/10.3368/jhr.0623-12946r4</a></p>
 <p class="abs"><span class="lab">摘要：</span>职业院校硬件投入的回报在建设完成约三年后集中兑现。研究对象为英格兰继续教育学院的大额政府资本拨款，以拨款分配时点的外生差异识别效应，原文未给出具体样本量。拨款改善了校舍设施，同时使学生构成转向既往成绩更高、家庭处境较不弱势的群体。剔除构成变化后，完成大学入学所需的高级中学阶段资格的比例相对对照组提高13%，大学学位完成率相对提高14.5%，离校两年后持续就业比例相对提高4%。全部效应均在拨款批准约三年后出现，时点与施工完成一致。评估校园基建投入时需要预留建设期与生源构成调整期，只看批准后一两年的招生与就业数据会得出偏低的回报判断，构成效应与真实增值效应需要分开核算。</p>
 </article>
-<article>
-<h3><span class="entry-no">23. </span>高校学生平均结果把院校因果效应夸大约一倍，调整生源后排序才可信</h3>
-<p class="src"><span class="lab">来源：</span>《大学的回报，评估高校增值》，Mountjoy J、Hickman B R，《NBER 工作论文第 36107 号》，2026 年 12 月 7 日。 <a href="https://www.nber.org/papers/w36107" rel="noopener">https://www.nber.org/papers/w36107</a></p>
-<p class="abs"><span class="lab">摘要：</span>高校增值指标的常用算法系统性夸大院校作用，验证基准来自录取门槛附近的准实验变异。数据为得克萨斯州链接行政记录，覆盖高中记录、大学申请与录取、入学、学位完成与季度收入。先用主流观察性方法估计各校增值，再与录取断点给出的因果估计对照。只平均在校学生结果的流行指标，把院校对学位完成与收入的因果效应夸大约一倍。调整考试成绩与人口特征的指标能较准预测收入增益，比较申请与录取组合相近学生的指标能较准预测学位增益，收入增益则被低估，部分原因在于放弃录取门槛更高院校的学生在次选院校收入异常高。样本量原文摘要未给出具体值。结论适用于以增值排序分配经费与问责的场景，指标选择需按学位与收入目标分开校准。</p>
-</article>
 </section>
 <details><summary>文末注释（检索披露）</summary>
-<p>本期窗口为2026年12月7日07时至12月14日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，期刊以Crossref按ISSN检索与RSS目录页发现候选，入选条目逐条打开原始页面或出版社页核实作者、在线首发日期、卷期或编号、方法与关键数字。12月13日22时38分至12月14日07时的增量时段已单独复核，经济类31种刊物与综合医学类15种刊物均无该时段首次在线刊出的合格条目，NBER无新批次，IZA无12月编号，CEPR最新编号为22279号。Crossref在窗口前段多次返回429限流，部分刊物改用RSS、出版社官网列表与公开检索补查，覆盖完整性低于全量Crossref核查，JEEM、Lancet两刊与Journal of Health Economics风险最高。NBER工作论文单篇页只标注2026年12月，批次日期依据官方接口本周批次标记与每周一发布规则定为12月7日，精确时刻未核实。CEPR讨论稿日期以官网标注为准，只标日期未标时刻，RePEc列表滞后。IZA讨论稿最新编号只标注2026年11月，精确首发日无法核实，整批未收。出版社只标注日期未标注时刻的条目，北京时间可能落在标注日或次日，均已确认在窗口内。人口就业领域本期仅1条，AER、JOLE、Demography、AEJ Applied窗口内无新首发，JHR其余条目分属其他领域或触及性别专门排除。同一成果只归一个领域，跨领域候选已统一归属去重。选材按收紧标准执行，纯方法与计量识别、共识机制定量复述、对中国无参考意义的单一国家制度文化语境研究均未收录。</p>
+<p>本期窗口为2026年12月7日07时至12月14日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，期刊以Crossref按ISSN检索与RSS目录页发现候选，入选条目逐条打开原始页面或出版社页核实作者、在线首发日期、卷期或编号、方法与关键数字。12月13日22时38分至12月14日07时的增量时段已单独复核，经济类31种刊物与综合医学类15种刊物均无该时段首次在线刊出的合格条目，NBER无新批次，IZA无12月编号，CEPR最新编号为22279号。Crossref在窗口前段多次返回429限流，部分刊物改用RSS、出版社官网列表与公开检索补查，覆盖完整性低于全量Crossref核查，JEEM、Lancet两刊与Journal of Health Economics风险最高。NBER工作论文单篇页只标注2026年12月，批次日期依据官方接口本周批次标记与每周一发布规则定为12月7日，精确时刻未核实。CEPR讨论稿日期以官网标注为准，只标日期未标时刻，RePEc列表滞后。IZA讨论稿最新编号只标注2026年11月，精确首发日无法核实，整批未收。出版社只标注日期未标注时刻的条目，北京时间可能落在标注日或次日，均已确认在窗口内。人口就业领域本期仅1条，AER、JOLE、Demography、AEJ Applied窗口内无新首发，JHR其余条目分属其他领域或触及性别专门排除。同一成果只归一个领域，跨领域候选已统一归属去重。选材按收紧标准执行，纯方法与计量识别、共识机制定量复述、对中国无参考意义的单一国家制度文化语境研究、诊断性能基准测试、评估方法元评估、只有自然科学参数而无可迁移政策判断者均未收录。</p>
 </details>
-<footer>本期共 23 条 · 2026年12月14日</footer>
-<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
+<footer>本期共 18 条 · 2026年12月14日</footer>
 </main>
-<!--toc:start-->
-<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
-<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
-<script>
-(function(){
- var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
- var heads=[].slice.call(document.querySelectorAll('main section > h2'));
- var links=[];
- heads.forEach(function(h,i){
-   var id='s'+(i+1);
-   var sec=h.parentNode; sec.id=sec.id||id;
-   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
-   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
-   links.push({a:a,sec:sec});
- });
- function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
- btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
- nav.querySelector('.close').addEventListener('click',close);
- list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- nav.addEventListener('click',function(e){e.stopPropagation();});
- if('IntersectionObserver' in window && links.length){
-   var io=new IntersectionObserver(function(es){
-     es.forEach(function(en){
-       if(!en.isIntersecting)return;
-       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
-     });
-   },{rootMargin:'-15% 0px -70% 0px'});
-   links.forEach(function(l){io.observe(l.sec);});
- }
-})();
-</script>
-<!--toc:end-->
-
 </body>
 </html>
