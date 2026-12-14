@@ -168,7 +168,10 @@
       return;
     }
     box.textContent = '正在加载…';
-    api('GET', '/favs').then(function (d) { show(d.items); }).catch(function (e) { if (e.loggedOut) start(); else say('收藏没有加载出来，请稍后再试'); });
+    api('GET', '/favs').then(function (d) { show(d.items); }).catch(function (e) {
+      if (e.loggedOut) start();
+      else box.textContent = '收藏没有加载出来，请检查网络后刷新页面再试。';
+    });
   }
   start();
 })();

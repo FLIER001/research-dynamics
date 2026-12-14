@@ -98,5 +98,5 @@ test('收藏的增、查、删，重复与非法条目', async () => {
 test('跨域预检与响应头', async () => {
   const r = await call('OPTIONS', '/favs');
   assert.equal(r.status, 204);
-  assert.equal(r.headers.get('Access-Control-Allow-Origin'), SITE);
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), new URL(SITE).origin);
 });

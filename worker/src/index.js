@@ -67,7 +67,8 @@ export default {
     const url = new URL(request.url);
     const site = `${env.SITE_URL}/`;
     const cors = {
-      'Access-Control-Allow-Origin': env.SITE_URL,
+      // 跨域允许来源只能是不带路径的 origin，带上路径会被浏览器拒绝
+      'Access-Control-Allow-Origin': new URL(env.SITE_URL).origin,
       'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Authorization, Content-Type',
     };
