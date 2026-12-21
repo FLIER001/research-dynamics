@@ -35,6 +35,38 @@ a:hover{text-decoration:underline;}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
 
+
+/* 右侧目录 */
+#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
+font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
+border-radius:0;cursor:pointer;}
+body.toc-open #tocbtn{opacity:0;pointer-events:none;}
+#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
+border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
+transition:transform .18s ease;font-size:14px;line-height:1.5;}
+body.toc-open #toc{transform:none;}
+#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
+#toc ol{list-style:none;margin:0;padding:0;}
+#toc li{margin:0;}
+#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
+#toc a:active,#toc a.on{color:var(--accent);}
+#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
+padding:6px 8px;cursor:pointer;font-family:inherit;}
+@media (min-width:1120px){
+ body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
+ main{margin:24px 0 0;flex:0 0 auto;}
+ #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
+  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
+ #toc .close{display:none;}
+ #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
+ #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
+ #toc a.on{color:var(--accent);font-weight:700;}
+ #tocbtn{display:none;}
+}
+p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
+p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
+p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -223,6 +255,42 @@ footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-si
 <p>本期窗口为2026年12月14日07时至12月21日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，中文刊物按清单先取各刊文章再按内容分类。收入分配领域本期无符合选材标准的条目，不设板块。中文刊物知网RSS应从RN服务器读取，本期本机SSH公钥被RN与NAS拒绝，未能读取，改用各刊官网当期目录、网络首发栏目与公开检索核查，窗口内可核实整期候选仅《中国社会科学》2026年第10期，领域内文章为理论阐释、规范分析或政策经验总结，未达入选标准，经济研究、中国工业经济、管理世界、数量经济技术经济研究、社会保障评论、中国行政管理等刊2026年第12期目录及官网首次出现时间无法核实，存在整期漏检风险，中文刊0条不能据此断言各刊窗口内无新文。NBER工作论文单篇页只标注2026年12月，本期批次依据官方接口本周批次标记、上一期已收编号与每周一发布规则定为12月14日美国发布、北京时间12月15日，精确时刻未核实，12月21日美国批次在截止时刻尚未发布。CEPR讨论稿核查DP22280至DP22317号，官网只标注日期未标注时刻。IZA讨论稿19145至19206号只有2026年12月月份标注，精确首发日无法核实，整批未收，其中可能有窗口内首发且符合选材者。Elsevier等出版社在Crossref只登记年月的刊物已用登记时刻过滤加官网目录与RSS复核，JEEM两条入选的出版社标注在线日期未在ScienceDirect页面逐条打开，以登记时刻换算北京时间。AEJ Applied在Crossref无11月以来记录，官网当前期为2026年10月号，2027年1月号若窗口内提前上线无法完全排除漏检。部分入选条目的关键数字取自同题工作论文版或作者稿件摘要，正式版摘要为定性表述，数字与正式版的一致性未能逐项核对。同一成果只归一个领域，跨领域候选已统一归属去重。选材按从严标准执行，纯方法与计量识别、显而易见的结论、共识机制定量复述、单一国家无可迁移机制者、对中国无参考意义者、诊断性能基准、评估方法元评估、只有自然科学参数而无可迁移政策判断者均未收录。</p>
 <p>增补说明（2026年12月21日补入）：本期发布后复测RN与NAS连接均通畅，钥匙未失效，原报告的公钥被拒应为任务运行环境取钥匙路径问题。按原窗口读取17本中文刊知网RSS补检，窗口内文章13篇，分布于《中国工业经济》9篇（2026年12月17日）、《公共管理学报》2篇（网络首发12月16日与18日，官网核实）、《中国人口·资源与环境》2篇（12月15日），其余14刊窗口内无新文。按同一选材标准增补4条如上，已发布正文未改动。《经济研究》《管理世界》《数量经济技术经济研究》《社会保障评论》《中国行政管理》最新期号均在窗口之前，整期漏检风险经复核消除。知网单篇摘要页境外不可达，增补条目摘要依据RSS摘要与期刊官网网络首发页，截断处未推测补写。</p></details>
 <footer>本期共 31 条（含增补4条） · 2026年12月21日</footer>
+<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
 </main>
+<!--toc:start-->
+<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
+<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
+<script>
+(function(){
+ var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
+ var heads=[].slice.call(document.querySelectorAll('main section > h2'));
+ var links=[];
+ heads.forEach(function(h,i){
+   var id='s'+(i+1);
+   var sec=h.parentNode; sec.id=sec.id||id;
+   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
+   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
+   links.push({a:a,sec:sec});
+ });
+ function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
+ btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
+ nav.querySelector('.close').addEventListener('click',close);
+ list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+ nav.addEventListener('click',function(e){e.stopPropagation();});
+ if('IntersectionObserver' in window && links.length){
+   var io=new IntersectionObserver(function(es){
+     es.forEach(function(en){
+       if(!en.isIntersecting)return;
+       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
+     });
+   },{rootMargin:'-15% 0px -70% 0px'});
+   links.forEach(function(l){io.observe(l.sec);});
+ }
+})();
+</script>
+<!--toc:end-->
+
+<!--fav:start--><script src="fav.js"></script><!--fav:end-->
 </body>
 </html>
