@@ -35,38 +35,6 @@ a:hover{text-decoration:underline;}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);text-align:center;}
 @media (min-width:760px){body{font-size:17.5px;} main{padding:40px 44px 56px;border-radius:4px;margin-top:24px;}}
 
-
-/* 右侧目录 */
-#tocbtn{position:fixed;right:0;top:42%;z-index:60;display:block;writing-mode:vertical-rl;letter-spacing:2px;
-font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-padding:9px 4px;background:rgba(255,253,249,.94);color:var(--sub);border:1px solid var(--line);border-right:0;
-border-radius:0;cursor:pointer;}
-body.toc-open #tocbtn{opacity:0;pointer-events:none;}
-#toc{position:fixed;top:0;right:0;bottom:0;width:76%;max-width:300px;background:var(--paper);
-border-left:1px solid var(--line);padding:22px 16px 30px;overflow:auto;z-index:70;transform:translateX(101%);
-transition:transform .18s ease;font-size:14px;line-height:1.5;}
-body.toc-open #toc{transform:none;}
-#toc .th{font-size:12px;letter-spacing:2px;color:var(--sub);margin:0 0 12px;}
-#toc ol{list-style:none;margin:0;padding:0;}
-#toc li{margin:0;}
-#toc a{display:block;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;word-break:normal;}
-#toc a:active,#toc a.on{color:var(--accent);}
-#toc .close{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--sub);font-size:22px;line-height:1;
-padding:6px 8px;cursor:pointer;font-family:inherit;}
-@media (min-width:1120px){
- body{display:flex;justify-content:center;align-items:flex-start;gap:40px;}
- main{margin:24px 0 0;flex:0 0 auto;}
- #toc{position:sticky;top:24px;left:auto;right:auto;bottom:auto;transform:none;width:176px;max-width:none;
-  max-height:calc(100vh - 48px);border-left:0;background:transparent;padding:30px 0 0;margin:24px 0 0;overflow:auto;}
- #toc .close{display:none;}
- #toc .th{font-size:11px;letter-spacing:3px;margin-bottom:10px;}
- #toc a{font-size:13px;color:var(--sub);border-bottom:0;padding:4px 0;line-height:1.6;}
- #toc a.on{color:var(--accent);font-weight:700;}
- #tocbtn{display:none;}
-}
-p.home{margin:18px 0 0;text-align:center;font-size:13px;line-height:1.6;}
-p.home a{color:var(--sub);letter-spacing:1.5px;opacity:.75;}
-p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 </style>
 </head>
 <body>
@@ -94,62 +62,82 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <p class="src"><span class="lab">来源：</span>《资本管制下的货币风险》，Fang X、Liu S、Liu Y，《国际经济学杂志（JIE）》，2026年12月17日在线首发，文章号104363。 <a href="https://doi.org/10.1016/j.jinteco.2026.104363" rel="noopener">https://doi.org/10.1016/j.jinteco.2026.104363</a></p>
 <p class="abs"><span class="lab">摘要：</span>资本管制较严的新兴市场货币平均回报更低，差额集中在外币负债占比较高的债务国。按滞后资本管制指数分组，货币年均回报从管制最松组的6.01%降至最严组的1.51%，做多最松组、做空最严组的年均超额回报为4.50%，夏普比率0.62，标准货币风险因子无法解释这一梯度。机制在于资本管制抑制市场动荡期的货币贬值，降低货币对全球金融风险的暴露。带偶尔紧约束信贷条件的中介资产定价模型复现了这一关系，管制降低危机概率并缓和危机期货币崩跌，货币风险溢价由此成为评估资本管制政策的量化工具。对资本账户管理而言，管制的收益体现在危机状态的尾部保护，平均回报差额是这份保护的价格，评估管制松紧时应把两端同时计入。</p>
 </article>
+<article>
+<h3><span class="entry-no">5. </span>违规举债发生后问责通报之前，被通报地区债务风险溢价已经上升</h3>
+<p class="src"><span class="lab">来源：</span>《财政问责的市场风险感知与情绪修复——来自地方债务风险溢价的证据》，董鸿儒、顾博航、姚东旻，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZqD7NUcqvu3T7pHPUAAfCaYKFCDIxpu_mb1I9J3w5RQ-Y6WxCceZFXq6PLmZnyhiMM442kv_RzQxOJdWwYpP4E0P1T8GkG7_ocMhDFWc68CHEwVPTfZtP4nhI0ct5ZfKlGX01RNzzCEuoJZKIxaAMvJta7bPW6PI7QRdllSQ88vQ==" rel="noopener">知网原文</a></p>
+<p class="abs"><span class="lab">摘要：</span>债券市场在正式问责之前已经对地方违规举债定价，风险溢价可作为隐性债务风险的先行监测指标。研究以2010至2023年城投债二级利差作为地方债务风险溢价指标，借助财经媒体文本与中文预训练模型构建城市财经媒体情绪指标，把问责通报追溯的违规起始时间作为处理时点，采用多时点双重差分模型检验投资者是否提前感知违规风险。违规举债行为发生后、正式问责通报之前，被通报地区债务风险溢价已经上升。金融市场的信息传递与价格发现功能在防范化解隐性债务风险中具有实际监测价值，监管可把城投债利差与媒体情绪的联合异动作为核查触发信号。原文未给出溢价上升的具体幅度。</p>
+</article>
 </section>
 <section>
 <h2>二、人工智能</h2>
 <article>
-<h3><span class="entry-no">5. </span>生成式人工智能使瑞士失业率上升0.8个百分点，高暴露职业失业多增44%</h3>
+<h3><span class="entry-no">6. </span>生成式人工智能使瑞士失业率上升0.8个百分点，高暴露职业失业多增44%</h3>
 <p class="src"><span class="lab">来源：</span>《生成式人工智能与失业》，Dorn D、Etingin-Frati G、Klaeui J、Mueller A I、Siegenthaler M，《CEPR 讨论稿第 22300 号》，2026年12月18日。 <a href="https://cepr.org/publications/dp22300" rel="noopener">https://cepr.org/publications/dp22300</a></p>
 <p class="abs"><span class="lab">摘要：</span>生成式人工智能已经推高登记失业，增幅集中在高暴露职业和大学毕业生。研究使用瑞士失业保险记录，按详细职业和行业比较同一行业内不同暴露程度职业的失业存量与流量，事件研究覆盖2022年11月ChatGPT发布至2026年10月。暴露第90百分位职业的失业比第10百分位多增44%，约三分之二来自流入失业增加，其余来自退出失业放慢。效应在各年龄和经验组普遍存在，大学毕业生和人工智能采用最广的行业最大。利用行业采用差异估计未暴露职业的影响后，在未采用行业无影响的假设下，生成式人工智能使失业率上升0.8个百分点，占私营部门失业上升的一半以上。瑞士职场人工智能使用率高且就业保护弱，量级移至中国时需要重新校准，职业暴露与失业登记相连的监测方法可以直接采用。</p>
 </article>
 <article>
-<h3><span class="entry-no">6. </span>生成式人工智能暴露最高职业的新岗位起薪相对下降约9%，下降先于企业采用</h3>
+<h3><span class="entry-no">7. </span>生成式人工智能暴露最高职业的新岗位起薪相对下降约9%，下降先于企业采用</h3>
 <p class="src"><span class="lab">来源：</span>《生成式人工智能的工资影响》，Azar J、Giné M、Sanz-Espín J，《CEPR 讨论稿第 22287 号》，2026年12月15日。 <a href="https://cepr.org/publications/dp22287" rel="noopener">https://cepr.org/publications/dp22287</a></p>
 <p class="abs"><span class="lab">摘要：</span>生成式人工智能对工资的压力在企业实际采用之前已经出现，预期替代先改变了雇主的招聘和定价。研究使用雇主雇员数据和职位发布数据，比较ChatGPT发布前后不同暴露程度职业的工资。暴露从第10百分位升到第90百分位，新岗位相对起薪在发布后下降约6%，到2026年初下降约9%，发布工资和职业层面统计呈相同方向。下降始于2023年1月，早于采用指标上升，且出现在没有采用迹象的企业。暴露职业劳动者换工作概率下降，进入非就业的比例没有上升。搜索模型给出的机制是，企业预期技术将替代任务而减少招聘，劳动者在所有企业的外部选择随之变差。监测人工智能就业影响需要同时看起薪、招聘和流动，只看裁员会漏掉最早发生的调整。</p>
 </article>
 <article>
-<h3><span class="entry-no">7. </span>美国大学工资溢价2022年后下降3.5个对数点，生成式人工智能暴露差异解释约一半</h3>
+<h3><span class="entry-no">8. </span>美国大学工资溢价2022年后下降3.5个对数点，生成式人工智能暴露差异解释约一半</h3>
 <p class="src"><span class="lab">来源：</span>《生成式人工智能时代的大学工资溢价》，Azar J、Giné M、Sanz-Espín J，《CEPR 讨论稿第 22304 号》，2026年12月19日。 <a href="https://cepr.org/publications/dp22304" rel="noopener">https://cepr.org/publications/dp22304</a></p>
 <p class="abs"><span class="lab">摘要：</span>持续四十年的大学工资溢价扩张在2022年后转入收缩，生成式人工智能暴露差异与收缩幅度相连。研究使用美国3月当前人口调查，构成调整后的大学工资溢价在2022至2025年下降3.5个对数点，回到2004年水平。供需框架下，大学劳动力相对需求增速从1999至2022年的每年2.2个对数点降到2022至2025年的每年0.5个对数点。工资对数方差同期下降，几乎全部来自大学与非大学劳动者差距收窄。英国溢价2022年后也下降，丹麦、芬兰、挪威和瑞典降幅较小。大学劳动者暴露远高于非大学劳动者，核算显示暴露差异解释溢价下降的约一半。高等教育回报评估需要把专业和任务的生成式人工智能暴露纳入，学历溢价的平均数掩盖了暴露结构。</p>
 </article>
 <article>
-<h3><span class="entry-no">8. </span>问答平台禁用人工智能生成内容后回答数量与质量双降，提问随之收缩</h3>
+<h3><span class="entry-no">9. </span>问答平台禁用人工智能生成内容后回答数量与质量双降，提问随之收缩</h3>
 <p class="src"><span class="lab">来源：</span>《禁用人工智能生成内容能挽救用户生成问答平台吗》，Wang X、Zheng J，《管理科学（Management Science）》，2026年12月14日在线首发，文章号mnsc.2024.05263。 <a href="https://doi.org/10.1287/mnsc.2024.05263" rel="noopener">https://doi.org/10.1287/mnsc.2024.05263</a></p>
 <p class="abs"><span class="lab">摘要：</span>禁用人工智能生成内容削弱了问答平台的内容供给，回答数量与质量下降后，提问数量与质量和问题解决效率随之收缩。研究利用Stack Exchange各社区分批实施禁令的时间差异，采用广义合成控制法构造反事实。生成式人工智能经两条渠道影响平台，平台内渠道扩大并民主化内容生产，平台外渠道使用户转向站外人工智能服务，禁令只逆转平台内渠道，站外替代保持不变。下降幅度超过机械移除人工智能内容的直接效应，人工替代不完全且平均质量更低，回答供给减少又经双边溢出抑制高质量提问。效应在理工科论坛和低地位用户中更强。内容治理的可用做法是按内容类型分级管理并保留可核验的人工智能辅助，全面禁令把供给损失与用户外流同时留给平台。原文未给出具体降幅数字。</p>
 </article>
 <article>
-<h3><span class="entry-no">9. </span>管理者问责使决策者放弃更准的私人信号，人工智能过度依赖在组织内生成</h3>
+<h3><span class="entry-no">10. </span>管理者问责使决策者放弃更准的私人信号，人工智能过度依赖在组织内生成</h3>
 <p class="src"><span class="lab">来源：</span>《管理者归责与防御性服从，组织如何制造人工智能过度依赖》，Nikpayam H、Kremer M、de Véricourt F，《管理科学（Management Science）》，2026年12月16日在线首发，文章号mnsc.2024.07861。 <a href="https://doi.org/10.1287/mnsc.2024.07861" rel="noopener">https://doi.org/10.1287/mnsc.2024.07861</a></p>
 <p class="abs"><span class="lab">摘要：</span>人工智能过度依赖可以在组织问责结构中内生生成，保留人工裁量本身不足以保证决策质量。算法建议为管理者评价决策提供了逐案可审计的参照点，推翻算法建议的决策者更容易在结果不佳时被追责，决策者由此防御性地行使裁量权。模型与实验室实验共同检验这一机制，无组织评价时决策者能利用私人知识改善决策，决策接受管理者评判后，决策者即使握有更精确的反向证据也常常不推翻算法建议，绩效恰在私人信号最有价值的信息状态下受损。组织层面的可用做法是把推翻算法的评价标准从事后结果改为事前证据质量，并为有据推翻设置免责安排，算法审计记录同时记录决策者的私人信号。原文未给出过度依赖的具体比例数字。</p>
+</article>
+<article>
+<h3><span class="entry-no">11. </span>人工智能降低岗位任务复杂度，不同教育背景劳动者就业机会可及性提高</h3>
+<p class="src"><span class="lab">来源：</span>《人工智能技术与就业机会可及性：来自岗位招聘数据的经验证据》，王林辉、冯彤，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZ0YUjEPUlQoXc26ntHX33Rw0_T-RDPGch3r8Pt5b8mxlXCFfMxUXcHsU22H73bUJPXEuP-L3J_Uxsp0uQ32jx6F6TLok1X79z_tWwPuIEccL7evOX74J9pIf33En2GT5bd-iY1ngCWr_qNPbEG6eelKIBVr_3ZE8SyHcvq9yiEgg==" rel="noopener">知网原文</a></p>
+<p class="abs"><span class="lab">摘要：</span>人工智能对就业的影响同时体现在任务门槛下降上，低教育背景劳动者进入同一批岗位的机会随之扩大。研究使用企业在线招聘数据，分析人工智能技术对不同教育背景劳动者就业机会可及性的影响及其机制，并讨论不同教育背景劳动者在同一企业融合协作的可能性与同台协作所需技能。结果显示，人工智能通过降低岗位任务复杂度，提高了不同学历背景劳动者就业机会的可及性。对就业政策的可迁移判断是，监测人工智能就业影响不能只看岗位数量增减，还要看岗位任务复杂度和学历门槛的变化，门槛下降带来的机会扩大与任务替代带来的岗位收缩可能同时发生。原文未给出可及性提高的具体幅度。</p>
+</article>
+<article>
+<h3><span class="entry-no">12. </span>数据规则统一后受影响企业研发外包支出平均增加25.32%，主营产品种类越多增幅越大</h3>
+<p class="src"><span class="lab">来源：</span>《统一数据规则如何促进企业研发分工——来自数据标准实施的证据》，马科伟、杨雯琦、郭立为，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZxfzcAEJmn4kLM0yGEMX0rdsqJnvbYgFoTbl5JHg-ORmGasiQ45fsYHC7Qfm1xJG_GSHyEWqg5qfIHyj4vUJCTZS2bkW-4HCbrcgtZfIDRh9FAm8DfPFRL8OpKAZs8k5G-GiYRe0KXJk_N-0GFWV4xvu5RYXYpAhgfqbPd73ETzg==" rel="noopener">知网原文</a></p>
+<p class="abs"><span class="lab">摘要：</span>统一数据规则能通过降低技术知识适配成本扩大企业研发分工，标准建设本身构成创新政策工具。研究整理2017至2024年数据标准实施与企业研发外包数据，在企业与产品层面检验数据规则统一对研发外包决策的影响。数据规则统一后，受影响企业研发外包支出额平均增加25.32%，受影响的主营产品种类越多，促进作用越大，机制是规则统一减少企业与承包商之间的信息摩擦。研发外包被视为增强基础研究和原始创新能力的途径，适配性不足是其主要障碍，数据标准直接作用于这一障碍。数据要素政策的评估应把标准统一带来的分工深化计入收益，标准覆盖的产品范围越广，适配成本下降的传导越强。</p>
 </article>
 </section>
 <section>
 <h2>三、社会保障</h2>
 <article>
-<h3><span class="entry-no">10. </span>公共带薪假使企业提供带薪家庭假的岗位份额下降4.7个百分点，挤出成本为每名劳动者154美元</h3>
+<h3><span class="entry-no">13. </span>公共带薪假使企业提供带薪家庭假的岗位份额下降4.7个百分点，挤出成本为每名劳动者154美元</h3>
 <p class="src"><span class="lab">来源：</span>《公共带薪假与私人福利，挤出与福利证据》，Maclean J C、Pichler S、Ziebarth N R，《NBER 工作论文第 36115 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36115" rel="noopener">https://www.nber.org/papers/w36115</a></p>
 <p class="abs"><span class="lab">摘要：</span>公共带薪假会挤出企业自愿提供的带薪休假，福利测算不计挤出会高估净收益。研究使用2009至2023年全国薪酬调查的企业岗位层面代表性数据，以2020至2022年华盛顿特区、华盛顿州、马萨诸塞州和康涅狄格州带薪家庭与医疗假生效做分批双重差分。企业提供带薪家庭假的岗位份额下降4.7个百分点，相当于改革前15.6%的30%，带薪事假和带薪年假分别下降7.3和4.0个百分点，中型企业是主要调整者。短期和长期失能保险没有明显削减，工资、工时和带薪假时长没有显著变化。充分统计量框架下，公共带薪假的预期收益为每名劳动者每年354美元，私人带薪休假挤出成本为154美元，劳动者对1美元公共福利的估值达到1.14美元时福利才为正，不计挤出时门槛只有0.70美元。生育假和护理假扩围应同步监测企业福利收缩。</p>
 </article>
 <article>
-<h3><span class="entry-no">11. </span>出生时一次性现金转移使婴儿6个月内住院率下降3.0个百分点，分期支付使住院率上升1.4个百分点</h3>
+<h3><span class="entry-no">14. </span>出生时一次性现金转移使婴儿6个月内住院率下降3.0个百分点，分期支付使住院率上升1.4个百分点</h3>
 <p class="src"><span class="lab">来源：</span>《出生时现金转移与支付设计对儿童住院和虐待通报的影响，南澳大利亚全人口准实验研究》，Trinh T A、Johnston D W、Segal L、Gnanamanickam E S、Black N，《柳叶刀公共卫生（The Lancet Public Health）》，2026年12月18日在线首发，在线优先出版。 <a href="https://doi.org/10.1016/S2468-2667(26)00249-5" rel="noopener">https://doi.org/10.1016/S2468-2667(26)00249-5</a></p>
 <p class="abs"><span class="lab">摘要：</span>生育现金支持的健康收益随支付设计而变，一次性支付的效果优于同额分期支付。研究使用南澳大利亚全部出生人口链接行政数据，评估婴儿奖金两次改革，2004年引入3000澳元一次性支付，2009年把5000澳元一次性支付改为13期双周分期，采用断点差分模型，主要结局为出生后6个月内婴儿住院与儿童保护通报。2004年一次性支付使婴儿住院率下降3.0个百分点，改革前基线为9.8%，降幅集中在呼吸系统住院下降1.5个百分点与消化系统住院下降1.0个百分点，年长同胞住院率同步下降2.8个百分点。2009年改分期支付使婴儿住院率上升1.4个百分点，基线为5.8%。两次改革均未见儿童保护通报的明显变化。生育补贴宜采用一次性或前置大额支付，支付节奏应作为政策参数单独评估，金额需按本地收入标定。</p>
+</article>
+<article>
+<h3><span class="entry-no">15. </span>数字平台把基层动员经验转为可重复调用的规则与惯例，深度嵌入任务运行是前提</h3>
+<p class="src"><span class="lab">来源：</span>《数字平台何以驱动基层动员能力再生产？——基于农村环境治理的案例比较分析》，王继应、杜焱强，《公共管理学报》，2026年12月16日网络首发。 <a href="https://gggl.cbpt.cnki.net/portal/journal/portal/client/shoufa_list" rel="noopener">期刊官网网络首发</a></p>
+<p class="abs"><span class="lab">摘要：</span>数字平台提升基层治理能力的关键在把临时动员沉淀为组织可保留的行动基础，平台上线本身不产生这一效果。研究基于农村环境治理的公共性特征，结合技术结构化理论，采用双案例比较与影子案例对照，构建数字平台、动员结构与动员能力再生产的分析框架。面对污染源多样、责任边界模糊和人员力量有限的约束，数字平台通过重塑动员逻辑与动员网络，把依附于个体经验和临时协调的行动基础转化为组织可保留、调整与重复调用的责任规则、处置路径和协作惯例。任务结构化建立治理事项、责任主体与处置程序的稳定对应，反馈校正把执行偏差转化为规则调整依据，惯例调用使修正后的行动基础进入后续任务。平台深度嵌入任务运行、责任有效落实与协作持续衔接、反馈校正进入规则调整，是能力再生产的三个条件，基层数字化项目评估应按这三项验收。</p>
 </article>
 </section>
 <section>
 <h2>四、人口就业</h2>
 <article>
-<h3><span class="entry-no">12. </span>法国21.2万人实验中数字求职教练使用率提高27个百分点，18个月就业结果无改善</h3>
+<h3><span class="entry-no">16. </span>法国21.2万人实验中数字求职教练使用率提高27个百分点，18个月就业结果无改善</h3>
 <p class="src"><span class="lab">来源：</span>《数字求职教练对失业的影响》，Ben Dhia A、Crépon B、Mbih E、Paul-Delvaux L、Picard B、Pons V，《劳动经济学杂志（JOLE）》，2026年12月18日在线首发，文章号745436。 <a href="https://doi.org/10.1086/745436" rel="noopener">https://doi.org/10.1086/745436</a></p>
 <p class="abs"><span class="lab">摘要：</span>数字求职教练能改变求职方式，18个月内没有改善任何就业结果。法国公共就业服务与非营利组织合作的平台Bob Emploi向失业者提供个性化求职建议，随机鼓励实验覆盖212277人，56.3%被随机分配到鼓励组，平台使用率因此提高27个百分点。使用者求职方法略有调整，与常规就业服务的接触略增，主观支持感上升，求职时间、职业与地域搜索范围、幸福感均无变化，就业、稳定合同和失业持续期等结果在各子群中均为精确的零效应。政策含义直接，公共就业服务数字化投入若只有通用教练建议，难以转化为就业增量，平台须把教练与具体岗位推荐结合，并以就业结果而非使用率作为项目评估标准。可迁移参数是使用率大幅提升与就业零效应并存的组合，适用于评估各地智能求职助手类项目。</p>
 </article>
 <article>
-<h3><span class="entry-no">13. </span>居家办公使生产率提高8%，主管按地点匹配任务后提高18%</h3>
+<h3><span class="entry-no">17. </span>居家办公使生产率提高8%，主管按地点匹配任务后提高18%</h3>
 <p class="src"><span class="lab">来源：</span>《居家办公，异质性收益与管理者的作用》，Fenizia A、Kirchmaier T，《NBER 工作论文第 36132 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36132" rel="noopener">https://www.nber.org/papers/w36132</a></p>
 <p class="abs"><span class="lab">摘要：</span>居家办公的平均收益掩盖了近三成劳动者生产率下降，管理匹配把收益从8%提高到18%。研究使用劳动者在家庭和办公室之间外生轮换、任务由算法分配的行政数据，估计居家办公的平均和分布效应。居家办公减少缺勤，在岗时生产率提高8%，主要来自干扰减少。异质性显著，29%的劳动者被分配居家办公时生产率更低。主管把任务与工作地点相匹配后，生产率增益从8%升到18%。结论把远程办公政策的重点从统一天数转向任务分类和人员匹配，适合专注型任务和适合协作型任务应分开安排，主管掌握分配权是增益来源。原文未给出具体样本规模和行业构成，量级移至其他行业前需要核对任务结构，统一的居家天数规则会同时放弃匹配收益并保留不适合者的损失。</p>
 </article>
 <article>
-<h3><span class="entry-no">14. </span>澳大利亚38摄氏度以上高温使金融保险业缺勤率上升15%，损失在随后数周没有补回</h3>
+<h3><span class="entry-no">18. </span>澳大利亚38摄氏度以上高温使金融保险业缺勤率上升15%，损失在随后数周没有补回</h3>
 <p class="src"><span class="lab">来源：</span>《气温对劳动力动态的影响》，Ireland A、Johnston D W、Knott R J，《劳动经济学杂志（JOLE）》，2026年12月18日在线首发，文章号745441。 <a href="https://doi.org/10.1086/745441" rel="noopener">https://doi.org/10.1086/745441</a></p>
 <p class="abs"><span class="lab">摘要：</span>极端高温减少出勤和工时，损失在随后数日和数周没有补回，室内行业同样受冲击。澳大利亚2001至2019年逐日纵向数据与劳动者内识别显示，高温显著降低工作出勤与工时，降幅在气候较凉地区和近年更大，影响在户外劳动者之外的群体同样明显，金融与保险服务业受影响最强，38摄氏度以上气温使缺勤上升15%。机制证据指向通勤途中的高温暴露和户外工作时段的高温暴露。可迁移的判断在于高温劳动保护的覆盖范围，以户外作业为对象的防暑规则漏掉了通勤暴露和室内行业缺勤，极端高温日的弹性考勤、远程办公安排和通勤时段调整应纳入劳动保护与企业连续运营预案。原文未给出全体劳动者缺勤的平均增幅，具体量级只报告了金融保险业。</p>
 </article>
@@ -157,17 +145,17 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>五、医疗健康</h2>
 <article>
-<h3><span class="entry-no">15. </span>重症流感患者使用奥司他韦90天死亡率19%至20%，高于不用抗病毒药的14%</h3>
+<h3><span class="entry-no">19. </span>重症流感患者使用奥司他韦90天死亡率19%至20%，高于不用抗病毒药的14%</h3>
 <p class="src"><span class="lab">来源：</span>《奥司他韦治疗重症流感患者，REMAP-CAP自适应平台随机试验》，Murthy S等（REMAP-CAP研究组），《柳叶刀（The Lancet）》，2026年12月17日在线首发，在线优先出版。 <a href="https://doi.org/10.1016/S0140-6736(26)02249-X" rel="noopener">https://doi.org/10.1016/S0140-6736(26)02249-X</a></p>
 <p class="abs"><span class="lab">摘要：</span>重症流感常规使用奥司他韦缺乏随机证据，平台试验结果支持停用。REMAP-CAP为多中心、开放标签、贝叶斯自适应平台随机试验，2020年3月至2026年3月在18个国家139个中心纳入442名接受呼吸或循环支持的重症流感患者，随机分入奥司他韦5天组162人、10天组156人与不用抗病毒药组124人，主要结局为90天死亡率。预设自适应分析中两种疗程均达到无效阈值，成为最优方案的概率低于0.2%，招募停止。90天死亡人数分别为不用药组17人，占14%，5天组32人，占20%，10天组30人，占19%，调整后死亡比值比中位数为2.13与2.17，有害的后验概率为98.0%与98.2%，归因不良事件无差异。政策含义落在指南与医保支付两端，重症流感奥司他韦应退出常规推荐与常规报销。样本量442人且为开放标签，轻症与门诊早期用药不在结论范围。</p>
 </article>
 <article>
-<h3><span class="entry-no">16. </span>疫苗供应紧张时使用分剂量，动态模型显示死亡可比全剂量减少至多28%</h3>
+<h3><span class="entry-no">20. </span>疫苗供应紧张时使用分剂量，动态模型显示死亡可比全剂量减少至多28%</h3>
 <p class="src"><span class="lab">来源：</span>《疫苗供应约束下的最优剂量稀释》，Kremer M、Snyder C M、Więcek W，《NBER 工作论文第 36111 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36111" rel="noopener">https://www.nber.org/papers/w36111</a></p>
 <p class="abs"><span class="lab">摘要：</span>疫情中疫苗供应不足时，分剂量扩面可以降低总死亡，动态模型给出的降幅至多28%。研究用可处理模型刻画更复杂流行病学研究的核心，最优剂量随供应稀缺程度、剂量反应曲线形状、副作用和其他接种成本变化。允许死亡和传播按年龄变化的动态流行病学模型以新冠参数校准，分剂量相对全剂量可使死亡减少至多28%。机制是覆盖人数增加带来的传播和重症减少超过单人保护下降。政策含义是把分剂量方案写进应急接种预案，预先确定触发稀缺程度、优先年龄组和剂量档位，并同步准备公众沟通，剂量调整的授权程序应在供应紧张发生前完成。结论依赖剂量反应形状，原文未给出具体疫苗品种的剂量档位，执行前需要品种层面的免疫学证据。</p>
 </article>
 <article>
-<h3><span class="entry-no">17. </span>心理健康危机后四年就业下降13%，收入下降22%，安全网替代率随时间消退</h3>
+<h3><span class="entry-no">21. </span>心理健康危机后四年就业下降13%，收入下降22%，安全网替代率随时间消退</h3>
 <p class="src"><span class="lab">来源：</span>《心理健康的劳动市场成本，抑郁、焦虑与自伤证据》，Cuddy E、Helénsdotter R、Jácome E、Mantovani A，《NBER 工作论文第 36137 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36137" rel="noopener">https://www.nber.org/papers/w36137</a></p>
 <p class="abs"><span class="lab">摘要：</span>严重抑郁、焦虑和自伤留下长期劳动市场伤疤，福利替代在第一年后消退而收入损失持续。研究使用瑞典把健康、社会保险和就业记录相连的行政数据，利用急性恶化时点的不可预测性，比较当期住院者与数年后因同类状况住院者。危机后四年就业下降13%，收入下降22%，此后恢复很少。瑞典安全网第一年替代三分之二的收入损失，支持随后减弱，总收入持续偏低。损失有两种形态，多数人保留工作但健康指标恢复后收入仍低，失去工作者病情更重、就业保护更弱并持续被认定无法工作。疾病保险的三个准实验显示福利抑制作用很小，持续患病是长期非就业的主要原因。政策重点应放在早期治疗、病后复工支持和替代率的持续期设计，支持期限与收入损失的持续期需要对齐。</p>
 </article>
@@ -175,27 +163,27 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>六、气候变化与公共卫生</h2>
 <article>
-<h3><span class="entry-no">18. </span>全球金属回收23.9%至40.8%排放发生在回收完成地之外，协调干预可使碳泄漏下降约62%至64%</h3>
+<h3><span class="entry-no">22. </span>全球金属回收23.9%至40.8%排放发生在回收完成地之外，协调干预可使碳泄漏下降约62%至64%</h3>
 <p class="src"><span class="lab">来源：</span>《全球金属回收供应链中被忽视的碳泄漏》，Xia Q、Chepeliev M、Sun X、Wang P、Ma S、Zheng H、Guan D、Meng J，《自然（Nature）》，2026年12月17日在线首发，第660卷第8145期752至759页。 <a href="https://doi.org/10.1038/s41586-026-11371-0" rel="noopener">https://doi.org/10.1038/s41586-026-11371-0</a></p>
 <p class="abs"><span class="lab">摘要：</span>金属回收的减排收益被跨境供应链排放侵蚀，回收地口径的核算高估了本地减排成效。研究使用2017年160个区域的全球金属贸易与回收数据，追溯回收排放的地理与部门来源。2017年全球金属回收产生11.71亿吨二氧化碳当量排放，按金属类别计23.9%至40.8%的排放发生在回收完成区域之外。每吨口径下，多数金属回收供应链的碳泄漏高于原生生产供应链。欧洲国家是主要回收枢纽，上游排放常落在他国，例如意大利再生钢铁的排放由印度材料部门承担。以2017年为基准推演至2035年，回收环节脱碳与效率提升加上企业与消费者行为改变的协调干预，可使各金属回收相关碳泄漏较2035年基准情景下降62.0%至63.8%。回收政策须同时管住上游供应链排放，碳边境调节、供应链排放披露与回收效率标准应按金属类别分别设定。基准数据为2017年，贸易格局变化会改变泄漏的地理分布。</p>
 </article>
 <article>
-<h3><span class="entry-no">19. </span>中国102个大城市建筑立面光伏年减排潜力8.6亿吨，屋顶与立面协同部署至2050年多减排11.5亿吨</h3>
+<h3><span class="entry-no">23. </span>中国102个大城市建筑立面光伏年减排潜力8.6亿吨，屋顶与立面协同部署至2050年多减排11.5亿吨</h3>
 <p class="src"><span class="lab">来源：</span>《屋顶与立面光伏协同部署推进中国大城市建筑低成本脱碳》，Cui X、Li H、Long Z、Liu X、Nielsen C P、McElroy M B、Guan D、Yan J、Kang C、Liu X、Wang X，《美国国家科学院院刊（PNAS）》，2026年12月17日在线首发，第123卷第51期，文章号e2605211123。 <a href="https://doi.org/10.1073/pnas.2605211123" rel="noopener">https://doi.org/10.1073/pnas.2605211123</a></p>
 <p class="abs"><span class="lab">摘要：</span>高密度大城市建筑减排的空间约束可由立面光伏补足，协同部署的成本低于只扩屋顶光伏加储能。研究覆盖中国102个大城市，测算建筑立面光伏缓解建筑用电排放的城市尺度潜力，并优化2030至2050年立面光伏、屋顶光伏与储能的成本最优协同部署。立面光伏年减排潜力达8.6亿吨，其中13%集中在7个超大城市。立面与屋顶光伏及储能协同部署，到2050年可比常规屋顶光伏加储能方案多减排累计11.5亿吨，经济成本更低。最优立面部署集中在高层与高密度城区，由立面可用面积、屋顶约束与负荷需求共同形成。建筑光伏规划应把立面纳入资源清单，超大城市与高层密集城区优先，建筑节能与光伏标准、立面改造补贴与并网规则按立面朝向和遮挡条件细化。结果为模型优化情景，实际部署受立面结构安全、产权协调与电价机制约束。</p>
 </article>
 <article>
-<h3><span class="entry-no">20. </span>洪水风险信息披露使高风险地区人口减少5%至7%，信息供给构成低成本适应工具</h3>
+<h3><span class="entry-no">24. </span>洪水风险信息披露使高风险地区人口减少5%至7%，信息供给构成低成本适应工具</h3>
 <p class="src"><span class="lab">来源：</span>《以更充分信息适应自然灾害，房屋卖方披露要求的证据》，Lee S，《环境经济与管理杂志（JEEM）》，2026年12月17日在线首发，文章号103463。 <a href="https://doi.org/10.1016/j.jeem.2026.103463" rel="noopener">https://doi.org/10.1016/j.jeem.2026.103463</a></p>
 <p class="abs"><span class="lab">摘要：</span>把洪水风险信息送到购房决策时点能减少人口暴露，信息摩擦本身是可治理的适应障碍。研究利用美国房屋卖方披露要求的两类准实验变异，包括各州分批采用披露要求与洪水风险信息披露的空间断点，估计强制披露房源洪水风险对高风险地区人口、房价、住房供给与洪水损失的影响。提供洪水风险信息使高风险地区人口减少5%至7%，同时房价与住房供给下降，隐含可避免的洪水损失规模可观。机制在于信息改变选址决策，购房者转向低风险地点，暴露人口随之下降。灾害风险地图应与交易、租赁、保险与信贷环节绑定披露，披露文本须标准化且在决策前送达，并与高风险地区存量居民的搬迁与加固支持配套，避免房价下跌的损失集中落在存量业主。人口降幅为美国住房市场估计。</p>
 </article>
 <article>
-<h3><span class="entry-no">21. </span>美国县收入与平等程度达到最优五分位时，飓风年均损失可减少约20亿至39亿美元</h3>
+<h3><span class="entry-no">25. </span>美国县收入与平等程度达到最优五分位时，飓风年均损失可减少约20亿至39亿美元</h3>
 <p class="src"><span class="lab">来源：</span>《贫困且不平等的美国县飓风损失脆弱性更高》，Hassel J、Vogt T、Frieler K、Otto C，《环境经济与管理杂志（JEEM）》，2026年12月19日在线首发，文章号103461。 <a href="https://doi.org/10.1016/j.jeem.103461" rel="noopener">https://doi.org/10.1016/j.jeem.103461</a></p>
 <p class="abs"><span class="lab">摘要：</span>灾害损失的脆弱性随收入与不平等系统变化，减贫与降不平等本身构成适应政策。研究把单次热带气旋的时空风场与经济资产空间分布结合，以脆弱性曲线把县级报告损失与局地风速相连，样本为1996至2021年72场风暴的国家气候数据中心风暴事件数据库记录，估计县平均收入与收入不平等对资产脆弱性的影响。受灾县平均收入越高或收入不平等越低，脆弱性越低。反事实测算显示，若所有县的脆弱性降至受灾县收入最高五分位水平，研究期年均损失可减少近20亿美元，约相当于同期联邦应急管理署灾害救济基金年均支出的四分之一。若降至不平等最低五分位水平，年均损失可减少39亿美元。防灾投资与灾后援助的分配公式应纳入收入与不平等指标，脆弱性削减应计入扶贫与再分配政策的收益。美元量级为美国县级估计。</p>
 </article>
 <article>
-<h3><span class="entry-no">22. </span>含铅水管极端酸碱度城市儿童认知低至少1.3个百分位，换管公共资金边际价值为3.0</h3>
+<h3><span class="entry-no">26. </span>含铅水管极端酸碱度城市儿童认知低至少1.3个百分位，换管公共资金边际价值为3.0</h3>
 <p class="src"><span class="lab">来源：</span>《水载铅暴露对武装部队资格考试分数的影响》，Ferrie J P、Mazumder B、Schulze K，《NBER 工作论文第 36128 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36128" rel="noopener">https://www.nber.org/papers/w36128</a></p>
 <p class="abs"><span class="lab">摘要：</span>老旧含铅供水管在水质酸碱度极端时释放更多铅，儿童认知损失可换算为终身收入和换管收益。研究利用历史管道和酸碱度数据，结合1976至1991年美国军人申请者全体的资格考试分数，识别水载铅暴露的因果影响。含铅管道在酸碱度很高和很低时都更易污染饮用水，极端酸碱度城市的儿童暴露使分数低至少1.3个百分位，非铅管道城市的酸碱度差异没有影响。铅暴露对应终身收入现值减少约14000美元。保守假设下，优先更换极端酸碱度城市的含铅入户管具有很高成本效益，公共资金边际价值为3.0。老旧小区管网改造应把管材和水质酸碱度叠加排序，先换风险最高的组合，改造清单的排序标准应同时包含管材、水质与儿童暴露人数。</p>
 </article>
@@ -203,94 +191,35 @@ p.home a:hover{color:var(--accent);opacity:1;text-decoration:none;}
 <section>
 <h2>七、教育</h2>
 <article>
-<h3><span class="entry-no">23. </span>个性化录取信息使未匹配学生获得录取的概率提高44%，进入更高排名项目的概率提高20%</h3>
+<h3><span class="entry-no">27. </span>个性化录取信息使未匹配学生获得录取的概率提高44%，进入更高排名项目的概率提高20%</h3>
 <p class="src"><span class="lab">来源：</span>《高校申请错误与大规模信息政策设计》，Larroucau T、Rios I、Fabre A、Neilson C，《政治经济学杂志（JPE）》，2026年12月17日在线首发，advance article。 <a href="https://doi.org/10.1086/745387" rel="noopener">https://doi.org/10.1086/745387</a></p>
 <p class="abs"><span class="lab">摘要：</span>集中录取系统中的申请错误规模可观，嵌入录取平台的个性化信息能以低成本纠正。研究使用智利全国调查记录信息摩擦与申请错误，包括遗漏可达到的偏好项目和未填保底选项，并与教育部合作开展大规模现场实验，通过定制在线平台向申请者提供录取概率与项目特征的个性化信息。干预使此前未匹配学生获得录取的概率提高44%，进入更高排名项目的概率提高20%。政策随后推广到全国全部申请者，鼓励设计评估确认未匹配学生录取率上升且入学改善持续。集中录取平台应把个性化录取概率、项目特征与保底提醒嵌入填报流程，信息投放的时点与填报决策对齐，志愿填报辅助的评估标准应看匹配结果。证据来自智利集中录取制度，量级移至其他录取规则时需要按填报结构重新校准。</p>
 </article>
 <article>
-<h3><span class="entry-no">24. </span>学区为教师采购生成式人工智能两年后，学生成绩提高0.066个标准差，初中提高0.136个标准差</h3>
+<h3><span class="entry-no">28. </span>学区为教师采购生成式人工智能两年后，学生成绩提高0.066个标准差，初中提高0.136个标准差</h3>
 <p class="src"><span class="lab">来源：</span>《教师端生成式人工智能的影响》，Campos C、Chyn E、Lee R、Singleton J，《NBER 工作论文第 36146 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36146" rel="noopener">https://www.nber.org/papers/w36146</a></p>
 <p class="abs"><span class="lab">摘要：</span>面向教师的生成式人工智能平台能提高学生成绩，效果集中在初中，且许可成本很低。研究把美国学区采购记录与学校成绩相连，用分批采用的双重差分估计学区采用教师端平台的影响。采用两年后，数学和英语成绩合计提高0.066个标准差，初中达到0.136个标准差。校长调查显示采用学区的教师使用人工智能更多，分层和小组教学增加，平台记录显示教师频繁用人工智能按学生需要改编材料。采用学区同时提供更多人工智能培训，分层教学和专业发展较强的学校增益更大。平台年许可费通常只有每名学生几美元。采购对象是教师工具而非学生聊天工具，结论支持把生成式人工智能投入教师备课、分层材料和配套培训，并以初中为优先学段，采购评估应同时记录教师使用与培训投入。</p>
 </article>
 <article>
-<h3><span class="entry-no">25. </span>英格兰职业教育主要分流普通教育学生，30岁收入受损，辍学边缘学生收益证据有限</h3>
+<h3><span class="entry-no">29. </span>英格兰职业教育主要分流普通教育学生，30岁收入受损，辍学边缘学生收益证据有限</h3>
 <p class="src"><span class="lab">来源：</span>《职业教育相对于不同替代选择的回报》，Matthewes S H、Ventura G，《劳动经济学杂志（JOLE）》，2026年12月18日在线首发，文章号745440。 <a href="https://doi.org/10.1086/745440" rel="noopener">https://doi.org/10.1086/745440</a></p>
 <p class="abs"><span class="lab">摘要：</span>扩充中等职业教育主要分流普通教育学生，这部分学生30岁收入受损，职业教育吸引辍学学生的规模小得多。英格兰16岁学生在普通教育、职业教育和离开教育之间选择，全人口行政教育数据链接税务记录，以到最近职业教育与普通教育机构的距离构造多重工具变量，分别估计两个边缘人群的因果回报。在普通教育与职业教育之间无差异的学生占边际职业教育学生的绝大多数，入读职业教育降低其30岁收入，差距随年龄扩大，来源是工资水平，原文未给出具体降幅。在职业教育与离开教育之间选择的学生人数少，入读后就业与收入提升的证据有限。对普职分流的可迁移机制是边际构成，扩招的净效应取决于新增生源来自普通教育分流还是辍学回流，政策评估须先测算两个边缘的人数构成，招生规模本身说明不了回报方向。</p>
 </article>
 <article>
-<h3><span class="entry-no">26. </span>七年级校内排名最高学生未来考试高出至多0.33个标准差，28岁收入也更高</h3>
+<h3><span class="entry-no">30. </span>七年级校内排名最高学生未来考试高出至多0.33个标准差，28岁收入也更高</h3>
 <p class="src"><span class="lab">来源：</span>《小学阶段排名的长期影响》，Dhuey E、Payne A A、Smith J，《教育经济学评论（Economics of Education Review）》，2026年12月16日在线首发，2027年2月卷期。 <a href="https://doi.org/10.1016/j.econedurev.2026.102869" rel="noopener">https://doi.org/10.1016/j.econedurev.2026.102869</a></p>
 <p class="abs"><span class="lab">摘要：</span>校内相对排名在控制学生自身成绩后仍与长期结果相连，排名位置本身构成一条独立的教育分层通道。研究使用加拿大把标准化考试、高中记录、高等教育入学与税务记录相连的纵向面板，估计七年级数学和阅读校内排名对后续考试、毕业和28岁收入的影响。排名最高的学生在未来学校考试中高出至多0.33个标准差，高中和大学毕业概率更高，28岁收入也更高。数学排名对高中毕业和收入的预测更强，阅读排名对大学毕业的预测更强。机制可能来自自我概念，也可能来自教师和同伴按排名给予的差别对待。学校应降低排名的公开比较强度，并对低排名学生提供早期支持，避免同等能力学生因所在班级分布不同而走上分叉的轨迹。原文未给出28岁收入差距的具体数值。</p>
 </article>
 <article>
-<h3><span class="entry-no">27. </span>信息告知没有提高初中入学率，导师辅导使入学率提高7.6个百分点</h3>
+<h3><span class="entry-no">31. </span>信息告知没有提高初中入学率，导师辅导使入学率提高7.6个百分点</h3>
 <p class="src"><span class="lab">来源：</span>《超越信念，学校过渡中的执行摩擦》，Coccia C、Edmonds E V、Jakob M、Romero M，《NBER 工作论文第 36121 号》，2026年12月15日。 <a href="https://www.nber.org/papers/w36121" rel="noopener">https://www.nber.org/papers/w36121</a></p>
 <p class="abs"><span class="lab">摘要：</span>家庭教育投资不足的重要原因是计划落不了地，单纯告知收益改变不了入学行为。研究在危地马拉农村231所学校开展随机试验，比较只提供信息的干预与信息加个性化辅导和社会情感训练的导师干预。对照组65%的学生计划升入初中，其中34%的计划者最终没有入学。信息组没有可检测的效果，导师组入学率比信息组高7.6个百分点，增益在原本计划入学的学生中更大，估计精度有限。结果把升学过渡的政策重点从宣传教育回报转向执行支持，包括报名流程陪伴、期限提醒和家庭层面的具体辅导。农村地区初中过渡、职业学校招生和助学金申请都存在同类执行摩擦，导师式跟进比信息投放更接近约束所在，项目设计应把执行环节的陪伴列为独立投入。</p>
 </article>
 </section>
-<section>
-<h2>增补（中文刊补检，2026年12月21日补入）</h2>
-<article>
-<h3><span class="entry-no">28. </span>人工智能降低岗位任务复杂度，不同教育背景劳动者就业机会可及性提高</h3>
-<p class="src"><span class="lab">来源：</span>《人工智能技术与就业机会可及性：来自岗位招聘数据的经验证据》，王林辉、冯彤，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZ0YUjEPUlQoXc26ntHX33Rw0_T-RDPGch3r8Pt5b8mxlXCFfMxUXcHsU22H73bUJPXEuP-L3J_Uxsp0uQ32jx6F6TLok1X79z_tWwPuIEccL7evOX74J9pIf33En2GT5bd-iY1ngCWr_qNPbEG6eelKIBVr_3ZE8SyHcvq9yiEgg==" rel="noopener">知网原文</a></p>
-<p class="abs"><span class="lab">摘要：</span>人工智能对就业的影响同时体现在任务门槛下降上，低教育背景劳动者进入同一批岗位的机会随之扩大。研究使用企业在线招聘数据，分析人工智能技术对不同教育背景劳动者就业机会可及性的影响及其机制，并讨论不同教育背景劳动者在同一企业融合协作的可能性与同台协作所需技能。结果显示，人工智能通过降低岗位任务复杂度，提高了不同学历背景劳动者就业机会的可及性。对就业政策的可迁移判断是，监测人工智能就业影响不能只看岗位数量增减，还要看岗位任务复杂度和学历门槛的变化，门槛下降带来的机会扩大与任务替代带来的岗位收缩可能同时发生。原文未给出可及性提高的具体幅度。</p>
-</article>
-<article>
-<h3><span class="entry-no">29. </span>数据规则统一后受影响企业研发外包支出平均增加25.32%，主营产品种类越多增幅越大</h3>
-<p class="src"><span class="lab">来源：</span>《统一数据规则如何促进企业研发分工——来自数据标准实施的证据》，马科伟、杨雯琦、郭立为，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZxfzcAEJmn4kLM0yGEMX0rdsqJnvbYgFoTbl5JHg-ORmGasiQ45fsYHC7Qfm1xJG_GSHyEWqg5qfIHyj4vUJCTZS2bkW-4HCbrcgtZfIDRh9FAm8DfPFRL8OpKAZs8k5G-GiYRe0KXJk_N-0GFWV4xvu5RYXYpAhgfqbPd73ETzg==" rel="noopener">知网原文</a></p>
-<p class="abs"><span class="lab">摘要：</span>统一数据规则能通过降低技术知识适配成本扩大企业研发分工，标准建设本身构成创新政策工具。研究整理2017至2024年数据标准实施与企业研发外包数据，在企业与产品层面检验数据规则统一对研发外包决策的影响。数据规则统一后，受影响企业研发外包支出额平均增加25.32%，受影响的主营产品种类越多，促进作用越大，机制是规则统一减少企业与承包商之间的信息摩擦。研发外包被视为增强基础研究和原始创新能力的途径，适配性不足是其主要障碍，数据标准直接作用于这一障碍。数据要素政策的评估应把标准统一带来的分工深化计入收益，标准覆盖的产品范围越广，适配成本下降的传导越强。</p>
-</article>
-<article>
-<h3><span class="entry-no">30. </span>违规举债发生后问责通报之前，被通报地区债务风险溢价已经上升</h3>
-<p class="src"><span class="lab">来源：</span>《财政问责的市场风险感知与情绪修复——来自地方债务风险溢价的证据》，董鸿儒、顾博航、姚东旻，《中国工业经济》，2026年12月17日。 <a href="https://kns.cnki.net/kcms2/article/abstract?v=awjERuZtcvZqD7NUcqvu3T7pHPUAAfCaYKFCDIxpu_mb1I9J3w5RQ-Y6WxCceZFXq6PLmZnyhiMM442kv_RzQxOJdWwYpP4E0P1T8GkG7_ocMhDFWc68CHEwVPTfZtP4nhI0ct5ZfKlGX01RNzzCEuoJZKIxaAMvJta7bPW6PI7QRdllSQ88vQ==" rel="noopener">知网原文</a></p>
-<p class="abs"><span class="lab">摘要：</span>债券市场在正式问责之前已经对地方违规举债定价，风险溢价可作为隐性债务风险的先行监测指标。研究以2010至2023年城投债二级利差作为地方债务风险溢价指标，借助财经媒体文本与中文预训练模型构建城市财经媒体情绪指标，把问责通报追溯的违规起始时间作为处理时点，采用多时点双重差分模型检验投资者是否提前感知违规风险。违规举债行为发生后、正式问责通报之前，被通报地区债务风险溢价已经上升。金融市场的信息传递与价格发现功能在防范化解隐性债务风险中具有实际监测价值，监管可把城投债利差与媒体情绪的联合异动作为核查触发信号。原文未给出溢价上升的具体幅度。</p>
-</article>
-<article>
-<h3><span class="entry-no">31. </span>数字平台把基层动员经验转为可重复调用的规则与惯例，深度嵌入任务运行是前提</h3>
-<p class="src"><span class="lab">来源：</span>《数字平台何以驱动基层动员能力再生产？——基于农村环境治理的案例比较分析》，王继应、杜焱强，《公共管理学报》，2026年12月16日网络首发。 <a href="https://gggl.cbpt.cnki.net/portal/journal/portal/client/shoufa_list" rel="noopener">期刊官网网络首发</a></p>
-<p class="abs"><span class="lab">摘要：</span>数字平台提升基层治理能力的关键在把临时动员沉淀为组织可保留的行动基础，平台上线本身不产生这一效果。研究基于农村环境治理的公共性特征，结合技术结构化理论，采用双案例比较与影子案例对照，构建数字平台、动员结构与动员能力再生产的分析框架。面对污染源多样、责任边界模糊和人员力量有限的约束，数字平台通过重塑动员逻辑与动员网络，把依附于个体经验和临时协调的行动基础转化为组织可保留、调整与重复调用的责任规则、处置路径和协作惯例。任务结构化建立治理事项、责任主体与处置程序的稳定对应，反馈校正把执行偏差转化为规则调整依据，惯例调用使修正后的行动基础进入后续任务。平台深度嵌入任务运行、责任有效落实与协作持续衔接、反馈校正进入规则调整，是能力再生产的三个条件，基层数字化项目评估应按这三项验收。</p>
-</article>
-</section>
 <details><summary>文末注释（检索披露）</summary>
-<p>本期窗口为2026年12月14日07时至12月21日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，中文刊物按清单先取各刊文章再按内容分类。收入分配领域本期无符合选材标准的条目，不设板块。中文刊物知网RSS应从RN服务器读取，本期本机SSH公钥被RN与NAS拒绝，未能读取，改用各刊官网当期目录、网络首发栏目与公开检索核查，窗口内可核实整期候选仅《中国社会科学》2026年第10期，领域内文章为理论阐释、规范分析或政策经验总结，未达入选标准，经济研究、中国工业经济、管理世界、数量经济技术经济研究、社会保障评论、中国行政管理等刊2026年第12期目录及官网首次出现时间无法核实，存在整期漏检风险，中文刊0条不能据此断言各刊窗口内无新文。NBER工作论文单篇页只标注2026年12月，本期批次依据官方接口本周批次标记、上一期已收编号与每周一发布规则定为12月14日美国发布、北京时间12月15日，精确时刻未核实，12月21日美国批次在截止时刻尚未发布。CEPR讨论稿核查DP22280至DP22317号，官网只标注日期未标注时刻。IZA讨论稿19145至19206号只有2026年12月月份标注，精确首发日无法核实，整批未收，其中可能有窗口内首发且符合选材者。Elsevier等出版社在Crossref只登记年月的刊物已用登记时刻过滤加官网目录与RSS复核，JEEM两条入选的出版社标注在线日期未在ScienceDirect页面逐条打开，以登记时刻换算北京时间。AEJ Applied在Crossref无11月以来记录，官网当前期为2026年10月号，2027年1月号若窗口内提前上线无法完全排除漏检。部分入选条目的关键数字取自同题工作论文版或作者稿件摘要，正式版摘要为定性表述，数字与正式版的一致性未能逐项核对。同一成果只归一个领域，跨领域候选已统一归属去重。选材按从严标准执行，纯方法与计量识别、显而易见的结论、共识机制定量复述、单一国家无可迁移机制者、对中国无参考意义者、诊断性能基准、评估方法元评估、只有自然科学参数而无可迁移政策判断者均未收录。</p>
-<p>增补说明（2026年12月21日补入）：本期发布后复测RN与NAS连接均通畅，钥匙未失效，原报告的公钥被拒应为任务运行环境取钥匙路径问题。按原窗口读取17本中文刊知网RSS补检，窗口内文章13篇，分布于《中国工业经济》9篇（2026年12月17日）、《公共管理学报》2篇（网络首发12月16日与18日，官网核实）、《中国人口·资源与环境》2篇（12月15日），其余14刊窗口内无新文。按同一选材标准增补4条如上，已发布正文未改动。《经济研究》《管理世界》《数量经济技术经济研究》《社会保障评论》《中国行政管理》最新期号均在窗口之前，整期漏检风险经复核消除。知网单篇摘要页境外不可达，增补条目摘要依据RSS摘要与期刊官网网络首发页，截断处未推测补写。</p></details>
-<footer>本期共 31 条（含增补4条） · 2026年12月21日</footer>
-<!--home:start--><p class="home"><a href="index.html">← 返回主页</a></p><!--home:end-->
+<p>本期窗口为2026年12月14日07时至12月21日07时，北京时间，只收窗口内首次在线刊出的成果。八个领域逐一核查规范清单内刊物与工作论文系列，中文刊物按清单先取各刊文章再按内容分类。收入分配领域本期无符合选材标准的条目，不设板块。中文刊物知网RSS由RN服务器读取并与各刊官网交叉核验。NBER工作论文单篇页只标注2026年12月，本期批次依据官方接口本周批次标记、上一期已收编号与每周一发布规则定为12月14日美国发布、北京时间12月15日，精确时刻未核实，12月21日美国批次在截止时刻尚未发布。CEPR讨论稿核查DP22280至DP22317号，官网只标注日期未标注时刻。IZA讨论稿19145至19206号只有2026年12月月份标注，精确首发日无法核实，整批未收，其中可能有窗口内首发且符合选材者。Elsevier等出版社在Crossref只登记年月的刊物已用登记时刻过滤加官网目录与RSS复核，JEEM两条入选的出版社标注在线日期未在ScienceDirect页面逐条打开，以登记时刻换算北京时间。AEJ Applied在Crossref无11月以来记录，官网当前期为2026年10月号，2027年1月号若窗口内提前上线无法完全排除漏检。部分入选条目的关键数字取自同题工作论文版或作者稿件摘要，正式版摘要为定性表述，数字与正式版的一致性未能逐项核对。同一成果只归一个领域，跨领域候选已统一归属去重。选材按从严标准执行，纯方法与计量识别、显而易见的结论、共识机制定量复述、单一国家无可迁移机制者、对中国无参考意义者、诊断性能基准、评估方法元评估、只有自然科学参数而无可迁移政策判断者均未收录。</p>
+<p>补检说明：本期发布后复测RN与NAS连接均通畅，钥匙未失效，原报告的公钥被拒应为任务运行环境取钥匙路径问题。按原窗口读取17本中文刊知网RSS补检，窗口内文章13篇，分布于《中国工业经济》9篇（2026年12月17日）、《公共管理学报》2篇（网络首发12月16日与18日，官网核实）、《中国人口·资源与环境》2篇（12月15日），其余14刊窗口内无新文。按同一选材标准入选4条，已并入对应板块。《经济研究》《管理世界》《数量经济技术经济研究》《社会保障评论》《中国行政管理》最新期号均在窗口之前，整期漏检风险经复核消除。知网单篇摘要页境外不可达，相关条目摘要依据RSS摘要与期刊官网网络首发页，截断处未推测补写。</p></details>
+<footer>本期共 31 条 · 2026年12月21日</footer>
 </main>
-<!--toc:start-->
-<button id="tocbtn" type="button" aria-controls="toc" aria-expanded="false">目录</button>
-<nav id="toc" aria-label="页内目录"><button class="close" type="button" aria-label="关闭目录">×</button><div class="th">目录</div><ol></ol></nav>
-<script>
-(function(){
- var nav=document.getElementById('toc'),btn=document.getElementById('tocbtn'),list=nav.querySelector('ol');
- var heads=[].slice.call(document.querySelectorAll('main section > h2'));
- var links=[];
- heads.forEach(function(h,i){
-   var id='s'+(i+1);
-   var sec=h.parentNode; sec.id=sec.id||id;
-   var a=document.createElement('a'); a.href='#'+sec.id; a.textContent=h.textContent.replace(/\s+/g,' ').trim();
-   var li=document.createElement('li'); li.appendChild(a); list.appendChild(li);
-   links.push({a:a,sec:sec});
- });
- function close(){document.body.classList.remove('toc-open');btn.setAttribute('aria-expanded','false');}
- btn.addEventListener('click',function(){document.body.classList.add('toc-open');btn.setAttribute('aria-expanded','true');});
- nav.querySelector('.close').addEventListener('click',close);
- list.addEventListener('click',function(e){if(e.target.tagName==='A')close();});
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- nav.addEventListener('click',function(e){e.stopPropagation();});
- if('IntersectionObserver' in window && links.length){
-   var io=new IntersectionObserver(function(es){
-     es.forEach(function(en){
-       if(!en.isIntersecting)return;
-       links.forEach(function(l){l.a.classList.toggle('on',l.sec===en.target);});
-     });
-   },{rootMargin:'-15% 0px -70% 0px'});
-   links.forEach(function(l){io.observe(l.sec);});
- }
-})();
-</script>
-<!--toc:end-->
-
-<!--fav:start--><script src="fav.js"></script><!--fav:end-->
 </body>
 </html>
