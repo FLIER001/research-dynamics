@@ -1,4 +1,4 @@
-// 收藏功能：期页里每条观点、要闻的标题右侧加收藏按钮；fav.html 显示收藏列表。
+// 收藏功能：期页里每条观点、要闻的标题右侧加收藏按钮；fav.html 显示收藏列表（邮箱密码登录或 GitHub 登录）。
 // GitHub 登录由 Worker 处理；邮箱登录由浏览器直连 Supabase Auth，得到的令牌与 GitHub 令牌统一存 rd_token，交给 Worker 验签。
 (function () {
   var API = 'https://research-dynamics-fav.flier.workers.dev'; // Worker 地址；留空则不显示收藏功能
@@ -98,7 +98,7 @@
     same_password: '新密码不能与当前密码相同',
     over_email_send_rate_limit: '邮件发送太频繁，请过一会儿再试',
     over_request_rate_limit: '操作太频繁，请稍后再试',
-    email_not_confirmed: '这个邮箱还没完成验证，可先点“邮箱验证码登录”收验证码完成验证',
+    email_not_confirmed: '注册后邮箱尚未确认（网站本应关闭邮箱确认），请联系站长处理',
     network: '网络连接失败，请检查网络后重试',
   };
   function errText(e) { return (e && ERR_TEXT[e.code]) || (e && e.msg) || '操作失败，请重试'; }
@@ -233,15 +233,13 @@
   if (!box) return;
   if (!API) { box.textContent = '收藏服务尚未配置。'; return; }
 
-  // 登录面板：signin 密码登录、signup 密码注册、otp 验证码登录、forgot 找回密码
+  // 登录面板：只需邮箱 + 密码（注册直接登录，不发验证邮件、不要验证码）或 GitHub 账号
   function buildAuthPanel(done) {
     var wrap = el('div', '', 'auth');
-    var mode = 'signin';
+    var mode = 'signin'; // signin | signup
     var emailKeep = '';
-    var fromSignup = false;
-    var timer = null;
 
-    function switchMode(m, viaSignup) { clearInterval(timer); fromSignup = !!viaSignup; mode = m; render(); }
+    function switchMode(m) { mode = m; render(); }
     function field(labelText, type, placeholder, autocomplete) {
       wrap.append(el('label', labelText));
       var i = el('input');
@@ -270,17 +268,17 @@
 
     function render() {
       wrap.textContent = '';
-      var titles = { signin: '登录后收藏', signup: '邮箱注册', otp: '邮箱验证码登录', forgot: '重置密码' };
-      wrap.append(el('h2', titles[mode]));
+      wrap.append(el('h2', mode === 'signin' ? '登录后收藏' : '邮箱注册'));
 
       var email = field('邮箱', 'email', 'you@example.com', 'email');
       if (emailKeep) email.value = emailKeep;
-      var pw = null, pw2 = null, code = null, sendBtn = null;
-      var tipEl = el('p', '', 'tip');
+      var pw = field(mode === 'signin' ? '密码' : '设置密码（至少 6 位）', 'password', '', mode === 'signin' ? 'current-password' : 'new-password');
+      var pw2 = mode === 'signup' ? field('再输一次密码', 'password', '', 'new-password') : null;
+      var tipEl = el('p', mode === 'signin' ? '没有账号可点下方“注册新账号”，无需验证码。' : '设置邮箱和密码即可注册，无需邮箱验证；请牢记密码，忘记密码需联系站长重置。', 'tip');
       var errEl = el('p', '', 'err');
       var mainBtn = null;
 
-      function err(msg) { var n = wrap.querySelector('.err'); if (n) n.textContent = msg || ''; }
+      function err(msg) { errEl.textContent = msg || ''; }
       function tip(msg) { var n = wrap.querySelector('.tip'); if (n) n.textContent = msg || ''; }
       function addrOf() {
         var v = email.value.trim();
@@ -288,151 +286,57 @@
         emailKeep = v;
         return v;
       }
-      function cooldown(btn) {
-        var left = 60;
-        btn.disabled = true;
-        btn.textContent = `${left} 秒后可重发`;
-        timer = setInterval(function () {
-          left--;
-          btn.textContent = left > 0 ? `${left} 秒后可重发` : '重新发送验证码';
-          if (left <= 0) { clearInterval(timer); btn.disabled = false; }
-        }, 1000);
-      }
       function accept(d) {
-        if (!saveSession(d)) { if (mainBtn) mainBtn.disabled = false; err('登录响应异常，请重试'); return; }
-        clearInterval(timer);
+        if (!saveSession(d)) { mainBtn.disabled = false; err('登录响应异常，请重试'); return; }
         done && done();
       }
-      function fail(e) { if (mainBtn) mainBtn.disabled = false; err(errText(e)); }
+      function fail(e) { mainBtn.disabled = false; err(errText(e)); }
 
-      function codeInput(labelText, onSend) {
-        wrap.append(el('label', labelText));
-        var line = el('div', '', 'code-line');
-        var input = el('input');
-        input.type = 'text';
-        input.inputMode = 'numeric';
-        input.placeholder = '邮件里的数字验证码';
-        sendBtn = button('发送验证码', function () {
-          var addr = addrOf();
-          if (!addr) return;
-          err('');
-          sendBtn.disabled = true;
-          onSend(addr).then(function () {
-            tip(`邮件已发往 ${addr}，请查收（也看看垃圾箱）。`);
-            cooldown(sendBtn);
-          }).catch(function (e) {
-            sendBtn.disabled = false;
-            fail(e);
-          });
-        }, 'btn-plain');
-        line.append(input, sendBtn);
-        wrap.append(line);
-        return input;
-      }
+      var row = el('div', '', 'row');
+      mainBtn = button(mode === 'signin' ? '登录' : '注册并登录', submit, 'btn');
+      row.append(mainBtn);
+      wrap.append(row, tipEl, errEl);
 
-      function actionRow(text, onClick) {
-        var row = el('div', '', 'row');
-        mainBtn = button(text, onClick, 'btn');
-        row.append(mainBtn);
-        wrap.append(row, tipEl, errEl);
-      }
-
-      if (mode === 'signin') {
-        pw = field('密码', 'password', '', 'current-password');
-        actionRow('登录', function () {
-          var addr = addrOf();
-          if (!addr) return;
-          if (!pw.value) return err('请填写密码');
-          mainBtn.disabled = true;
+      function submit() {
+        var addr = addrOf();
+        if (!addr) return;
+        err('');
+        mainBtn.disabled = true;
+        if (mode === 'signin') {
+          if (!pw.value) { mainBtn.disabled = false; return err('请填写密码'); }
           sbFetch('/auth/v1/token?grant_type=password', { email: addr, password: pw.value }).then(accept).catch(fail);
+          return;
+        }
+        if (pw.value.length < 6) { mainBtn.disabled = false; return err('密码至少 6 位'); }
+        if (pw.value !== pw2.value) { mainBtn.disabled = false; return err('两次输入的密码不一致'); }
+        sbFetch('/auth/v1/signup', { email: addr, password: pw.value }).then(function (d) {
+          if (d.access_token) return accept(d);
+          // 正常在 Supabase 关闭 Confirm email 后不会走到这里；若仍收到验证邮件提示用户去确认
+          mainBtn.disabled = false;
+          tip('注册请求已受理，但当前项目仍开启了邮箱确认，暂时无法直接登录。请联系站长关闭“Confirm email”，或改用 GitHub 登录。');
+        }).catch(function (e) {
+          mainBtn.disabled = false;
+          if (e && (e.code === 'email_exists' || e.code === 'user_already_exists')) {
+            var keep = addr;
+            switchMode('signin');
+            emailKeep = keep;
+            render();
+            var e0 = wrap.querySelector('input[type="email"]');
+            if (e0) e0.value = keep;
+            tip('这个邮箱已经注册过，请直接输入密码登录。');
+            return;
+          }
+          fail(e);
         });
-        tip('没有账号可点“注册新账号”，或点“邮箱验证码登录”。');
-        footerLinks([['注册新账号', 'signup'], ['邮箱验证码登录', 'otp'], ['忘记密码', 'forgot']]);
-        githubOption();
-        return;
       }
 
-      if (mode === 'signup') {
-        pw = field('设置密码（至少 6 位）', 'password', '', 'new-password');
-        pw2 = field('再输一次密码', 'password', '', 'new-password');
-        actionRow('注册', function () {
-          var addr = addrOf();
-          if (!addr) return;
-          if (pw.value.length < 6) return err('密码至少 6 位');
-          if (pw.value !== pw2.value) return err('两次输入的密码不一致');
-          mainBtn.disabled = true;
-          sbFetch('/auth/v1/signup', { email: addr, password: pw.value }).then(function (d) {
-            mainBtn.disabled = false;
-            if (d.access_token) return accept(d);
-            // 开启了邮箱确认：把邮箱与验证码输入框切出来确认
-            switchMode('otp', true);
-            var newTip = wrap.querySelector('.tip'); if (newTip) newTip.textContent = `验证邮件已发往 ${addr}，请把邮件里的验证码填入上方再点“用验证码登录”。`;
-          }).catch(function (e) {
-            mainBtn.disabled = false;
-            if (e && (e.code === 'email_exists' || e.code === 'user_already_exists')) { var keep = addr; switchMode('signin'); emailKeep = keep; render(); var e0 = wrap.querySelector('input[type="email"]'); if (e0) e0.value = keep; tip('这个邮箱已经注册过，请直接登录。'); }
-            fail(e);
-          });
-        });
-        tip('注册时邮箱已存在或需验证，会引导你直接验证登录。');
-        footerLinks([['已有账号？密码登录', 'signin'], ['邮箱验证码登录', 'otp']]);
-        githubOption();
-        return;
-      }
-
-      if (mode === 'otp') {
-        // fromSignup：刚点过“注册”而来，邮件里是注册确认码（type=signup）；否则是 /otp 发的登录码（type=magiclink/email）
-        code = codeInput('邮箱验证码', function (addr) {
-          fromSignup = false; // 点了重发按钮改走 /otp，对应 magiclink/email 类型
-          return sbFetch('/auth/v1/otp', { email: addr, create_user: true });
-        });
-        actionRow('用验证码登录', function () {
-          var addr = addrOf();
-          if (!addr || !code.value.trim()) return err('请填写邮箱和邮件里的验证码');
-          mainBtn.disabled = true;
-          verifyOtpTypes(addr, code.value.trim(), fromSignup ? ['signup', 'email'] : ['email', 'signup', 'magiclink']).then(accept).catch(fail);
-        });
-        tip('没用过这个邮箱也可以直接收验证码，验证通过后会自动为你建号。');
-        footerLinks([['返回密码登录', 'signin'], ['注册密码账号', 'signup']]);
-        githubOption();
-        return;
-      }
-
-      if (mode === 'forgot') {
-        code = codeInput('重置验证码', function (addr) { return sbFetch('/auth/v1/recover', { email: addr }); });
-        wrap.lastChild.lastChild.textContent = '发重置码';
-        pw = field('新密码（至少 6 位）', 'password', '', 'new-password');
-        actionRow('确认新密码并登录', function () {
-          var addr = addrOf();
-          if (!addr || !code.value.trim()) return err('请填写邮箱和邮件里的重置验证码');
-          if (pw.value.length < 6) return err('新密码至少 6 位');
-          mainBtn.disabled = true;
-          sbFetch('/auth/v1/verify', { email: addr, token: code.value.trim(), type: 'recovery' }).then(function (d) {
-            if (!d.access_token) throw { code: 'invalid_grant' };
-            return sbFetch('/auth/v1/user', { password: pw.value }, d.access_token, 'PUT').then(function () { return d; });
-          }).then(accept).catch(fail);
-        });
-        tip('重置成功后会直接用新密码状态登录。');
-        footerLinks([['返回密码登录', 'signin'], ['邮箱验证码登录', 'otp']]);
-        return;
-      }
+      if (mode === 'signin') footerLinks([['注册新账号', 'signup']]);
+      else footerLinks([['已有账号？密码登录', 'signin']]);
+      githubOption();
     }
 
     render();
     return wrap;
-  }
-
-  // 依次尝试验证码类型（如 email 失败后试 signup），成功后令牌由 accept 处理
-  function verifyOtpTypes(email, token, types) {
-    return new Promise(function (resolve, reject) {
-      var i = 0;
-      function next() {
-        if (i >= types.length) return reject({ code: 'invalid_grant' });
-        sbFetch('/auth/v1/verify', { email: email, token: token, type: types[i++] }).then(function (d) {
-          if (d && d.access_token) resolve(d); else next();
-        }).catch(next);
-      }
-      next();
-    });
   }
 
   function show(items) {
