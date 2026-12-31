@@ -62,6 +62,71 @@ async function githubUser(code, env) {
   return user.json();
 }
 
+// —— Supabase 登录令牌校验：Worker 只用公钥验签，不接触 Supabase 私钥 ——
+let jwksCache = { keys: [], at: 0 };
+
+const fromB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const fromB64Json = (s) => JSON.parse(new TextDecoder().decode(fromB64(s)));
+
+async function loadJwks(env) {
+  if (Date.now() - jwksCache.at < 5 * 60 * 1000 && jwksCache.keys.length) return jwksCache.keys;
+  const base = env.SUPABASE_URL.replace(/\/$/, '');
+  const r = await fetch(`${base}/auth/v1/.well-known/jwks.json`).catch(() => null);
+  const body = r && r.ok ? await r.json().catch(() => null) : null;
+  if (body && Array.isArray(body.keys) && body.keys.length) jwksCache = { keys: body.keys, at: Date.now() };
+  return jwksCache.keys;
+}
+
+async function asymmetricVerify(header, data, sig, env) {
+  const keys = await loadJwks(env);
+  const candidates = keys.filter((k) => (header.kid ? k.kid === header.kid : true));
+  const params = header.alg === 'ES256' ? { name: 'ECDSA', namedCurve: 'P-256' } : { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+  const verifyParams = header.alg === 'ES256' ? { name: 'ECDSA', hash: 'SHA-256' } : { name: 'RSASSA-PKCS1-v1_5' };
+  for (const jwk of candidates) {
+    try {
+      const key = await crypto.subtle.importKey('jwk', jwk, params, false, ['verify']);
+      if (await crypto.subtle.verify(verifyParams, key, sig, data)) return true;
+    } catch { /* 换下一枚候选公钥 */ }
+  }
+  return false;
+}
+
+async function verifySupabase(token, env) {
+  if (!env.SUPABASE_URL) return null;
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  let header, claims;
+  try { header = fromB64Json(parts[0]); claims = fromB64Json(parts[1]); } catch { return null; }
+  const data = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+  let ok = false;
+  try {
+    if (header.alg === 'HS256' && env.SUPABASE_JWT_SECRET) {
+      const key = await crypto.subtle.importKey('raw', enc.encode(env.SUPABASE_JWT_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+      ok = await crypto.subtle.verify('HMAC', key, fromB64(parts[2]), data);
+    } else if (header.alg === 'ES256' || header.alg === 'RS256') {
+      ok = await asymmetricVerify(header, data, fromB64(parts[2]), env);
+    }
+  } catch { return null; }
+  if (!ok || !claims.sub || !claims.exp || claims.exp * 1000 < Date.now()) return null;
+  const base = env.SUPABASE_URL.replace(/\/$/, '');
+  if (claims.iss && claims.iss !== `${base}/auth/v1`) return null;
+  const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+  if (!aud.includes('authenticated')) return null;
+  // 与 GitHub 用户的键分开：邮箱用户 uid 带 sb: 前缀
+  return { uid: `sb:${claims.sub}`, login: claims.email || '邮箱用户', email: claims.email || '', avatar: '', kind: 'email' };
+}
+
+async function currentUser(request, env) {
+  const raw = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+  // 本站签发的令牌只有一段点号分隔的签名；JWT 是三段
+  if (raw.split('.').length === 2) {
+    const u = await unpack(env.SESSION_SECRET, raw);
+    if (u && u.exp >= Date.now()) return { uid: String(u.uid), login: u.login, avatar: u.avatar, kind: 'github' };
+    return null;
+  }
+  try { return await verifySupabase(raw, env); } catch { return null; }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -97,9 +162,9 @@ export default {
     }
 
     // 以下接口需要登录
-    const user = await unpack(env.SESSION_SECRET, (request.headers.get('Authorization') || '').replace(/^Bearer /, ''));
-    if (!user || user.exp < Date.now()) return json({ error: 'unauthorized' }, 401);
-    if (url.pathname === '/me') return json({ login: user.login, avatar: user.avatar });
+    const user = await currentUser(request, env);
+    if (!user) return json({ error: 'unauthorized' }, 401);
+    if (url.pathname === '/me') return json({ login: user.login, avatar: user.avatar || '', kind: user.kind });
 
     if (url.pathname === '/favs') {
       const key = `u:${user.uid}`;

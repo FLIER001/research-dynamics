@@ -53,7 +53,7 @@ test('GitHub 授权成功后，回调地址带着可用的登录凭据', async (
     assert.ok(back.startsWith(`${SITE}/fav.html#token=`), back);
     assert.doesNotMatch(back, /object|Promise/);
     const me = await call('GET', '/me', back.split('#token=')[1]);
-    assert.deepEqual(await me.json(), { login: 'someone', avatar: 'https://a/v.png' });
+    assert.deepEqual(await me.json(), { login: 'someone', avatar: 'https://a/v.png', kind: 'github' });
   } finally {
     globalThis.fetch = realFetch;
   }
@@ -74,7 +74,7 @@ test('GitHub 换取登录信息失败时，回到收藏页并提示失败', asyn
 test('未登录或令牌被篡改返回 401', async () => {
   assert.equal((await call('GET', '/me')).status, 401);
   assert.equal((await call('GET', '/me', `${await token(1)}x`)).status, 401);
-  assert.deepEqual(await (await call('GET', '/me', await token(1))).json(), { login: 'u1', avatar: '' });
+  assert.deepEqual(await (await call('GET', '/me', await token(1))).json(), { login: 'u1', avatar: '', kind: 'github' });
 });
 
 test('收藏的增、查、删，重复与非法条目', async () => {

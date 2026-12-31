@@ -7,6 +7,8 @@ compatibility_date = "2024-11-01"
 SITE_URL = "https://flier001.github.io/research-dynamics"
 # GitHub OAuth 应用的 Client ID（公开信息）；Client Secret 与 SESSION_SECRET 用 wrangler secret put 设置
 GITHUB_CLIENT_ID = "Ov23livhQ9DuaM2RTCmu"
+# Supabase 项目地址（公开信息）；邮箱登录令牌用它拉取公钥验签
+SUPABASE_URL = ""
 
 [[kv_namespaces]]
 binding = "FAVS"
